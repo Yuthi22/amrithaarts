@@ -8,12 +8,14 @@
       name="description"
       content="Amritha School of Dance — Eastern dance, ballet, music, arts and child development classes in Sri Lanka. Inspiring Creativity. Shaping Future."
     />
+    <!-- The site's main address, so search engines treat www.amrithaarts.lk as the same page -->
+    <link rel="canonical" href="https://amrithaarts.lk/" />
     <meta name="theme-color" content="#f9f0dd" />
     <link rel="icon" type="image/png" href="assets/images/favicon.png" />
     <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png" />
     <!-- When you change style.css or main.js, increase the ?v= number so browsers load the new file -->
-    <link rel="stylesheet" href="assets/css/style.css?v=3" />
-    <script src="assets/js/main.js?v=3" defer></script>
+    <link rel="stylesheet" href="assets/css/style.css?v=4" />
+    <script src="assets/js/main.js?v=5" defer></script>
   </head>
   <body>
     <!-- Icon library: each icon below is reused with <svg><use href="#i-name" /></svg> -->
@@ -167,7 +169,7 @@
               <span class="hero__title-sub">School of Dance</span>
             </h1>
             <p class="hero__tagline">Inspiring Creativity. Shaping Future.</p>
-            <a class="btn btn-gold hero__cta" href="#classes">
+            <a class="btn btn-gold hero__cta" href="https://lms.amrithaarts.lk">
               Explore Our Classes
               <svg class="icon" style="--sw: 2.6" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><use href="#i-arrow-right" /></svg>
             </a>
@@ -467,7 +469,7 @@
                   <li><button type="button" class="chip" data-open-class="eastern" data-tab="paper"><svg class="icon" style="--sw: 1.6" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><use href="#i-file-text" /></svg> Paper Classes</button></li>
                 </ul>
                 <div class="class-card__footer">
-                  <button type="button" class="btn btn-brown" data-open-class="eastern">
+                  <button type="button" class="btn btn-brown" data-open-lms>
                     View Classes
                     <svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><use href="#i-arrow-right" /></svg>
                   </button>
@@ -502,7 +504,7 @@
                   <li><button type="button" class="chip" data-open-class="ballet" data-tab="paper"><svg class="icon" style="--sw: 1.6" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><use href="#i-file-text" /></svg> Paper Classes</button></li>
                 </ul>
                 <div class="class-card__footer">
-                  <button type="button" class="btn btn-brown" data-open-class="ballet">
+                  <button type="button" class="btn btn-brown" data-open-lms>
                     View Classes
                     <svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><use href="#i-arrow-right" /></svg>
                   </button>
@@ -674,6 +676,23 @@
       </div>
     </footer>
 
+    <!-- =============================== FLOATING BUTTONS (bottom-right) =============================== -->
+    <div class="float-actions">
+      <a
+        class="float-btn float-btn--whatsapp"
+        href="https://wa.me/94716413221?text=Hello%20Amritha%20School%20of%20Dance%2C%20I%20would%20like%20to%20know%20more%20about%20your%20classes."
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span class="float-btn__icon"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><use href="#i-whatsapp" /></svg></span>
+        <span class="float-btn__label">WhatsApp</span>
+      </a>
+      <button type="button" class="float-btn float-btn--contact" data-open-contact aria-haspopup="dialog">
+        <span class="float-btn__icon"><svg class="icon" style="--sw: 1.8" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><use href="#i-phone" /></svg></span>
+        <span class="float-btn__label">Contact Us</span>
+      </button>
+    </div>
+
     <!-- =============================== POPUPS =============================== -->
 
     <!-- Class details (filled in by main.js from the CLASSES data) -->
@@ -804,6 +823,59 @@
             Email us
           </a>
         </div>
+      </div>
+    </dialog>
+
+    <!-- Contact Us (opened by the floating "Contact Us" button) -->
+    <dialog id="contact-dialog" class="modal modal--panel contact-modal" aria-labelledby="contact-title">
+      <button type="button" class="modal__close" data-close aria-label="Close">
+        <svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><use href="#i-x" /></svg>
+      </button>
+      <div class="contact-modal__inner">
+        <svg class="icon lotus contact-modal__lotus" viewBox="0 0 48 32" aria-hidden="true"><use href="#i-lotus" /></svg>
+        <h2 id="contact-title">Contact Us</h2>
+        <p class="contact-modal__intro">We’d love to hear from you. Call, message or email us about classes, admissions or events.</p>
+        <ul class="contact-list">
+          <li>
+            <a href="tel:+94716413221">
+              <span class="contact-list__icon"><svg class="icon" style="--sw: 1.8" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><use href="#i-phone" /></svg></span>
+              <span class="contact-list__text"><span class="contact-list__label">Call us</span><span class="contact-list__value">071 641 3221</span></span>
+              <svg class="icon contact-list__arrow" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><use href="#i-chevron-right" /></svg>
+            </a>
+          </li>
+          <li>
+            <a href="tel:+94719551071">
+              <span class="contact-list__icon"><svg class="icon" style="--sw: 1.8" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><use href="#i-phone" /></svg></span>
+              <span class="contact-list__text"><span class="contact-list__label">Call us</span><span class="contact-list__value">071 955 1071</span></span>
+              <svg class="icon contact-list__arrow" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><use href="#i-chevron-right" /></svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://wa.me/94716413221" target="_blank" rel="noopener noreferrer">
+              <span class="contact-list__icon contact-list__icon--whatsapp"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><use href="#i-whatsapp" /></svg></span>
+              <span class="contact-list__text"><span class="contact-list__label">WhatsApp</span><span class="contact-list__value">Message us</span></span>
+              <svg class="icon contact-list__arrow" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><use href="#i-chevron-right" /></svg>
+            </a>
+          </li>
+          <li>
+            <a href="mailto:amrithaschoolofdance@gmail.com">
+              <span class="contact-list__icon"><svg class="icon" style="--sw: 1.8" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><use href="#i-mail" /></svg></span>
+              <span class="contact-list__text"><span class="contact-list__label">Email</span><span class="contact-list__value">amrithaschoolofdance@gmail.com</span></span>
+              <svg class="icon contact-list__arrow" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><use href="#i-chevron-right" /></svg>
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://wa.me/94716413221?text=Hello%20Amritha%20School%20of%20Dance%2C%20could%20you%20please%20send%20me%20your%20location%3F"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="contact-list__icon"><svg class="icon" style="--sw: 1.8" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><use href="#i-map-pin" /></svg></span>
+              <span class="contact-list__text"><span class="contact-list__label">Location</span><span class="contact-list__value">Sent via WhatsApp on request</span></span>
+              <svg class="icon contact-list__arrow" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><use href="#i-chevron-right" /></svg>
+            </a>
+          </li>
+        </ul>
       </div>
     </dialog>
   </body>

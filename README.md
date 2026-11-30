@@ -24,6 +24,8 @@ already installed on this PC:
 | `assets/images/` | Website photos and gold decorations |
 | `assets/fonts/` | Fonts (stored locally, so they work offline) |
 | `images/`, `amritha.png` | Your original photos and design — untouched |
+| `sitemap.xml` | List of the site's page and photos for Google and Bing |
+| `robots.txt` | Tells search engines what to crawl and where the sitemap is |
 | `react-version/` | Backup of the earlier React version (needs Node.js). Safe to delete if you don't need it. |
 
 ## Common edits
@@ -31,6 +33,11 @@ already installed on this PC:
 - **Text** — edit it directly in `index.html`.
 - **WhatsApp number, LMS link, class popup text** — top of `assets/js/main.js`
   (`WHATSAPP_NUMBER`, `LMS_URL`, `CLASSES`). Phone/WhatsApp links in `index.html` use the same numbers.
+  "Connect LMS" and both "View Classes" buttons go to `LMS_URL`; the hero "Explore Our Classes"
+  button has its own `href` in `index.html`, so update both if the LMS address changes.
+- **Floating WhatsApp / Contact Us buttons** (bottom-right of every screen) — the buttons are in the
+  "FLOATING BUTTONS" block of `index.html`, just after the footer. The WhatsApp button's ready-made
+  message is in its `href`. The Contact Us popup is the `contact-dialog` block at the bottom of `index.html`.
 - **Facebook / YouTube / Instagram** — in the footer of `index.html`, replace
   `<span class="is-disabled" ...>` with `<a href="YOUR-LINK" target="_blank" rel="noopener noreferrer" aria-label="Facebook">`
   (and the closing `</span>` with `</a>`).
@@ -40,6 +47,8 @@ already installed on this PC:
   (slide 1: procession, slide 2: `hero-stage.webp`). Each image stays fully on screen for 8 seconds,
   with a short fade between them (visitors can also swipe on phones). To add a slide, copy a `<div class="hero__slide">`
   block. Change the timing with `HERO_INTERVAL` at the top of `assets/js/main.js` (8000 = 8 seconds).
+- **Sitemap** — after changing the page, set `<lastmod>` in `sitemap.xml` to that date. When you add or
+  remove photos, add or remove their `<image:image>` line there too.
 - **Colours** — the `:root` block near the top of `assets/css/style.css`.
 - **After editing `style.css` or `main.js`** — increase the `?v=` number on their links in the `<head>` of
   `index.html` (e.g. `?v=3` → `?v=4`) so visitors' browsers load the new version instead of a cached one.

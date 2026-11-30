@@ -11,7 +11,7 @@
   var WHATSAPP_NUMBER = '94716413221'
 
   /** Paste the student LMS address here. While empty, "Connect LMS" shows a "coming soon" notice. */
-  var LMS_URL = ''
+  var LMS_URL = 'https://lms.amrithaarts.lk'
 
   /** How long each hero image stays fully on screen, in milliseconds (8000 = 8 seconds). */
   var HERO_INTERVAL = 8000
@@ -562,18 +562,23 @@
 
   function connectLms() {
     if (isMenuOpen()) setMenu(false)
-    if (LMS_URL) window.open(LMS_URL, '_blank', 'noopener,noreferrer')
+    if (LMS_URL) window.location.href = LMS_URL
     else openDialog(lmsDialog)
   }
+
+  /* ---------- Contact Us ---------- */
+
+  var contactDialog = $('#contact-dialog')
 
   /* ---------- Buttons that open popups ---------- */
 
   document.addEventListener('click', function (e) {
-    var trigger = e.target.closest('[data-open-class], [data-open-photo], [data-open-gallery], [data-open-lms]')
+    var trigger = e.target.closest('[data-open-class], [data-open-photo], [data-open-gallery], [data-open-lms], [data-open-contact]')
     if (!trigger) return
     if (trigger.hasAttribute('data-open-class')) openClass(trigger.getAttribute('data-open-class'), trigger.getAttribute('data-tab'))
     else if (trigger.hasAttribute('data-open-photo')) openPhoto(Number(trigger.getAttribute('data-open-photo')))
     else if (trigger.hasAttribute('data-open-gallery')) openDialog(galleryDialog)
+    else if (trigger.hasAttribute('data-open-contact')) openDialog(contactDialog)
     else connectLms()
   })
 

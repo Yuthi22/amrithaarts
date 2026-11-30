@@ -1,0 +1,13 @@
+# robots.txt for https://amrithaarts.lk
+# All search engines may crawl the website. The lines below only hide backup
+# and design files that are uploaded alongside it but are not part of the site.
+# Keep /assets/ open: search engines need the CSS, JS and photos to show the page properly.
+
+User-agent: *
+Allow: /
+Disallow: /react-version/
+Disallow: /images/
+Disallow: /amritha.png
+Disallow: /README.md
+
+Sitemap: https://amrithaarts.lk/sitemap.xml
