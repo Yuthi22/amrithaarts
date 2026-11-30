@@ -2,9 +2,9 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "amritha-static",
+      "name": "site",
       "runtimeExecutable": "C:\\Program Files\\Java\\jdk-24\\bin\\jwebserver.exe",
-      "runtimeArgs": ["-d", "C:\\Amritha", "-b", "127.0.0.1", "-p", "5173"],
+      "runtimeArgs": ["-d", "D:\\public_html (1)", "-b", "127.0.0.1", "-p", "5173"],
       "port": 5173
     }
   ]
