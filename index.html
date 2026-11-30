@@ -14,8 +14,10 @@
     <link rel="icon" type="image/png" href="assets/images/favicon.png" />
     <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png" />
     <!-- When you change style.css or main.js, increase the ?v= number so browsers load the new file -->
-    <link rel="stylesheet" href="assets/css/style.css?v=4" />
-    <script src="assets/js/main.js?v=5" defer></script>
+    <link rel="stylesheet" href="assets/css/style.css?v=5" />
+    <script src="assets/js/gallery-data.js?v=1" defer></script>
+    <script src="assets/js/gallery.js?v=1" defer></script>
+    <script src="assets/js/main.js?v=6" defer></script>
   </head>
   <body>
     <!-- Icon library: each icon below is reused with <svg><use href="#i-name" /></svg> -->
@@ -517,13 +519,13 @@
         <img class="decor classes__wave" src="assets/images/decor/gold-wave.svg" alt="" />
       </section>
 
-      <!-- =============================== ACHIEVEMENTS + GALLERY PREVIEW =============================== -->
+      <!-- =============================== ACHIEVEMENTS + GALLERIES =============================== -->
       <section id="gallery" class="highlights bg-parchment" aria-label="Achievements and gallery">
         <img class="decor highlights__leaf highlights__leaf--tl" src="assets/images/decor/leaf-branch-small.svg" alt="" />
         <img class="decor highlights__leaf highlights__leaf--br" src="assets/images/decor/leaf-branch-small.svg" alt="" />
 
         <div class="container highlights__grid">
-          <button type="button" class="highlights__feature" data-open-photo="8" aria-label="View photo: Sri Lanka’s Got Talent – Runners Up" data-reveal>
+          <button type="button" class="highlights__feature" data-open-photo="Sri Lanka’s Got Talent – Runners Up" aria-label="View photo: Sri Lanka’s Got Talent – Runners Up" data-reveal>
             <img
               src="assets/images/slgt-runner-up.webp"
               alt="Amritha School of Dance Kandyan dancers — Sri Lanka’s Got Talent runner up"
@@ -548,38 +550,28 @@
               <i></i><svg class="icon lotus" viewBox="0 0 48 32"><use href="#i-lotus" /></svg><i></i>
             </div>
           </div>
+        </div>
 
-          <span class="highlights__divider" aria-hidden="true"></span>
+        <!-- Photos are listed in a Google Sheet or in assets/js/gallery-data.js (see README → Gallery photos).
+             main.js fills the tabs and grids below. -->
+        <div class="container galleries">
+          <div id="events-gallery" class="photo-gallery" role="region" aria-labelledby="events-gallery-title">
+            <header class="photo-gallery__head" data-reveal>
+              <p class="highlights__kicker">Events Gallery</p>
+              <h2 id="events-gallery-title" class="highlights__title">Celebrations &amp; Performances</h2>
+              <p class="photo-gallery__lead">Wes ceremonies, concerts, workshops and special occasions from our school.</p>
+            </header>
+            <div class="photo-gallery__tabs" role="tablist" aria-label="Event categories"></div>
+            <div id="events-panel" class="photo-gallery__panel" role="tabpanel"></div>
+          </div>
 
-          <div class="highlights__gallery" data-reveal style="--reveal-delay: 0.2s">
-            <p class="highlights__kicker">Gallery</p>
-            <h2 class="highlights__title">Moments of Inspiration</h2>
-            <ul class="thumbs">
-              <li>
-                <button type="button" class="thumb" data-open-photo="0" aria-label="View photo: Traditional dance on stage">
-                  <img src="assets/images/gallery-stage-trio.jpg" alt="Three dancers in traditional costume and silver headdresses performing on a dark stage" width="1070" height="714" loading="lazy" style="object-position: 62% 50%" />
-                </button>
-              </li>
-              <li>
-                <button type="button" class="thumb" data-open-photo="1" aria-label="View photo: Practice session">
-                  <img src="assets/images/gallery-practice.jpg" alt="Students in white practising a dance pose together outdoors" width="1070" height="714" loading="lazy" />
-                </button>
-              </li>
-              <li>
-                <button type="button" class="thumb" data-open-photo="2" aria-label="View photo: Ballet class">
-                  <img src="assets/images/gallery-ballet-barre.jpg" alt="Young ballet students in pink practising at the barre" width="1070" height="803" loading="lazy" style="object-position: 60% 50%" />
-                </button>
-              </li>
-              <li>
-                <button type="button" class="thumb" data-open-photo="3" aria-label="View photo: Music and tradition">
-                  <img src="assets/images/gallery-music.jpg" alt="A musician in traditional jewellery playing a stringed instrument" width="934" height="1400" loading="lazy" style="object-position: 50% 15%" />
-                </button>
-              </li>
-            </ul>
-            <button type="button" class="btn btn-outline" data-open-gallery>
-              View Gallery
-              <svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><use href="#i-arrow-right" /></svg>
-            </button>
+          <div id="everyday-gallery" class="photo-gallery" role="region" aria-labelledby="everyday-gallery-title">
+            <header class="photo-gallery__head" data-reveal>
+              <p class="highlights__kicker">Everyday Gallery</p>
+              <h2 id="everyday-gallery-title" class="highlights__title">Moments of Inspiration</h2>
+              <p class="photo-gallery__lead">Daily practice, classes, rehearsals and behind-the-scenes memories.</p>
+            </header>
+            <div class="photo-gallery__panel"></div>
           </div>
         </div>
       </section>
@@ -747,33 +739,6 @@
       </article>
     </dialog>
 
-    <!-- Full gallery. Add or remove photos here; the photo viewer picks them up automatically. -->
-    <dialog id="gallery-dialog" class="modal modal--panel gallery-modal" aria-labelledby="gallery-modal-title">
-      <button type="button" class="modal__close" data-close aria-label="Close">
-        <svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><use href="#i-x" /></svg>
-      </button>
-      <div class="gallery-modal__inner">
-        <header class="gallery-modal__head">
-          <p class="gallery-modal__kicker">Gallery</p>
-          <h2 id="gallery-modal-title">Moments of Inspiration</h2>
-          <div class="ornament" aria-hidden="true">
-            <i></i><svg class="icon lotus" viewBox="0 0 48 32"><use href="#i-lotus" /></svg><i></i>
-          </div>
-        </header>
-        <ul class="gallery-grid">
-          <li><button type="button" class="gallery-grid__item" data-open-photo="0"><img src="assets/images/gallery-stage-trio.jpg" alt="Three dancers in traditional costume and silver headdresses performing on a dark stage" loading="lazy" style="object-position: 62% 50%" /><span class="gallery-grid__caption">Traditional dance on stage</span></button></li>
-          <li><button type="button" class="gallery-grid__item" data-open-photo="1"><img src="assets/images/gallery-practice.jpg" alt="Students in white practising a dance pose together outdoors" loading="lazy" /><span class="gallery-grid__caption">Practice session</span></button></li>
-          <li><button type="button" class="gallery-grid__item" data-open-photo="2"><img src="assets/images/gallery-ballet-barre.jpg" alt="Young ballet students in pink practising at the barre" loading="lazy" style="object-position: 60% 50%" /><span class="gallery-grid__caption">Ballet class</span></button></li>
-          <li><button type="button" class="gallery-grid__item" data-open-photo="3"><img src="assets/images/gallery-music.jpg" alt="A musician in traditional jewellery playing a stringed instrument" loading="lazy" style="object-position: 50% 15%" /><span class="gallery-grid__caption">Music &amp; tradition</span></button></li>
-          <li><button type="button" class="gallery-grid__item" data-open-photo="4"><img src="assets/images/gallery-solo.jpg" alt="A solo dancer seated on stage under a spotlight" loading="lazy" style="object-position: 50% 70%" /><span class="gallery-grid__caption">Solo performance</span></button></li>
-          <li><button type="button" class="gallery-grid__item" data-open-photo="5"><img src="assets/images/gallery-circle.jpg" alt="Students in white gathered in a circle around their teacher" loading="lazy" /><span class="gallery-grid__caption">Learning together</span></button></li>
-          <li><button type="button" class="gallery-grid__item" data-open-photo="6"><img src="assets/images/gallery-stage-duo.jpg" alt="Two dancers in traditional costume performing on stage" loading="lazy" style="object-position: 52% 50%" /><span class="gallery-grid__caption">On stage</span></button></li>
-          <li><button type="button" class="gallery-grid__item" data-open-photo="7"><img src="assets/images/hero-procession.jpg" alt="Dancers in traditional costume walking together in procession" loading="lazy" /><span class="gallery-grid__caption">Tradition in motion</span></button></li>
-          <li><button type="button" class="gallery-grid__item" data-open-photo="8"><img src="assets/images/slgt-runner-up.webp" alt="Three Kandyan dancers on the Sri Lanka’s Got Talent stage" loading="lazy" /><span class="gallery-grid__caption">Sri Lanka’s Got Talent – Runners Up</span></button></li>
-        </ul>
-      </div>
-    </dialog>
-
     <!-- Photo viewer -->
     <dialog id="lightbox" class="modal modal--fullscreen" aria-label="Photo viewer">
       <button type="button" class="modal__close" data-close aria-label="Close">
@@ -782,7 +747,11 @@
       <div class="lightbox">
         <div class="lightbox__stage">
           <figure class="lightbox__figure">
-            <img src="assets/images/gallery-stage-trio.jpg" alt="" draggable="false" />
+            <img alt="" draggable="false" />
+            <p class="lightbox__error">
+              <svg class="icon lotus" viewBox="0 0 48 32" aria-hidden="true"><use href="#i-lotus" /></svg>
+              Sorry, this photo couldn’t be loaded.
+            </p>
             <figcaption>
               <span class="lightbox__caption"></span>
               <span class="lightbox__count" aria-live="polite"></span>

@@ -9,5 +9,7 @@ Disallow: /react-version/
 Disallow: /images/
 Disallow: /amritha.png
 Disallow: /README.md
+Disallow: /gallery-check.html
+Disallow: /gallery-sheet-template.csv
 
 Sitemap: https://amrithaarts.lk/sitemap.xml

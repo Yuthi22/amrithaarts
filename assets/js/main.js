@@ -474,40 +474,54 @@
     }
   })
 
-  /* ---------- Gallery + photo viewer ---------- */
+  /* ---------- Photo viewer ---------- */
 
-  var galleryDialog = $('#gallery-dialog')
+  var gallery = window.AmrithaGallery
   var lightbox = $('#lightbox')
   var lbFigure = $('.lightbox__figure', lightbox)
   var lbImage = $('img', lbFigure)
   var lbCaption = $('.lightbox__caption', lightbox)
   var lbCount = $('.lightbox__count', lightbox)
   var lbStrip = $('.lightbox__strip', lightbox)
-
-  // The photo list comes from the gallery popup in index.html
-  var photos = $$('.gallery-grid__item', galleryDialog).map(function (button) {
-    var img = $('img', button)
-    return { src: img.getAttribute('src'), alt: img.alt, caption: $('.gallery-grid__caption', button).textContent.trim() }
-  })
+  var lbPhotos = []
+  var stripButtons = []
   var photoIndex = 0
 
-  lbStrip.innerHTML = photos
-    .map(function (photo, i) {
-      return (
-        '<li><button type="button" class="lightbox__thumb" data-index="' + i + '" aria-label="Show photo ' + (i + 1) + ': ' +
-        escapeHtml(photo.caption) + '"><img src="' + escapeHtml(photo.src) + '" alt="" loading="lazy" /></button></li>'
-      )
+  /** Load a photo into an <img>. `holder` gets is-loaded, or is-broken if the photo can't be shown. */
+  function showImage(img, photo, size, holder) {
+    holder.classList.remove('is-loaded', 'is-broken')
+    img.style.objectPosition = photo.position || ''
+    gallery.loadImage(img, photo, size, function (ok) {
+      holder.classList.add(ok ? 'is-loaded' : 'is-broken')
     })
-    .join('')
-  var stripButtons = $$('.lightbox__thumb', lbStrip)
+  }
+
+  // The viewer shows one list at a time: the gallery (or event category) it was opened from
+  function setViewerPhotos(list) {
+    lbPhotos = list
+    lightbox.classList.toggle('is-single', list.length < 2)
+    lbStrip.innerHTML = list
+      .map(function (photo, i) {
+        return (
+          '<li><button type="button" class="lightbox__thumb" data-index="' + i + '" aria-label="Show photo ' + (i + 1) +
+          (photo.caption ? ': ' + escapeHtml(photo.caption) : '') + '"><img alt="" loading="lazy" /></button></li>'
+        )
+      })
+      .join('')
+    stripButtons = $$('.lightbox__thumb', lbStrip)
+    stripButtons.forEach(function (button, i) {
+      showImage($('img', button), list[i], 'thumb', button)
+    })
+  }
 
   function showPhoto(i) {
-    photoIndex = (i + photos.length) % photos.length
-    var photo = photos[photoIndex]
-    lbImage.src = photo.src
+    if (!lbPhotos.length) return
+    photoIndex = (i + lbPhotos.length) % lbPhotos.length
+    var photo = lbPhotos[photoIndex]
     lbImage.alt = photo.alt
+    showImage(lbImage, photo, 'full', lbFigure)
     lbCaption.textContent = photo.caption
-    lbCount.textContent = photoIndex + 1 + ' / ' + photos.length
+    lbCount.textContent = lbPhotos.length > 1 ? photoIndex + 1 + ' / ' + lbPhotos.length : ''
     restartAnimation(lbFigure)
 
     stripButtons.forEach(function (button, n) {
@@ -522,14 +536,19 @@
     })
   }
 
-  function openPhoto(i) {
+  function openViewer(list, i) {
+    setViewerPhotos(list)
     showPhoto(i)
     openDialog(lightbox)
   }
 
+  function stepPhoto(step) {
+    if (lbPhotos.length > 1) showPhoto(photoIndex + step)
+  }
+
   $$('[data-step]', lightbox).forEach(function (button) {
     button.addEventListener('click', function () {
-      showPhoto(photoIndex + Number(button.getAttribute('data-step')))
+      stepPhoto(Number(button.getAttribute('data-step')))
     })
   })
 
@@ -539,8 +558,8 @@
   })
 
   lightbox.addEventListener('keydown', function (e) {
-    if (e.key === 'ArrowRight') showPhoto(photoIndex + 1)
-    if (e.key === 'ArrowLeft') showPhoto(photoIndex - 1)
+    if (e.key === 'ArrowRight') stepPhoto(1)
+    if (e.key === 'ArrowLeft') stepPhoto(-1)
   })
 
   // Swipe left / right on touch screens
@@ -553,7 +572,191 @@
     if (swipeStartX === null) return
     var dx = e.clientX - swipeStartX
     swipeStartX = null
-    if (Math.abs(dx) > 50) showPhoto(photoIndex + (dx < 0 ? 1 : -1))
+    if (Math.abs(dx) > 50) stepPhoto(dx < 0 ? 1 : -1)
+  })
+
+  /* ==================================================================
+     Photo galleries: Events (one tab per category) and Everyday.
+     The photo list comes from gallery.js (Google Sheet or gallery-data.js).
+     ================================================================== */
+
+  /** Photos shown at first, and added by each "Show more photos" click. */
+  var PAGE_SIZE = 8
+  var LOTUS = '<svg class="icon lotus" viewBox="0 0 48 32" aria-hidden="true"><use href="#i-lotus" /></svg>'
+
+  /**
+   * A reusable photo grid inside `panel`. show(photos, emptyTitle, emptyText) fills it;
+   * clicking a photo opens the viewer with this grid's photos.
+   */
+  function createPhotoGrid(panel) {
+    panel.innerHTML =
+      '<ul class="photo-grid"></ul>' +
+      '<div class="photo-gallery__empty" hidden>' + LOTUS + '<h3></h3><p></p></div>' +
+      '<div class="photo-gallery__more" hidden><button type="button" class="btn btn-outline">Show more photos</button></div>'
+
+    var grid = $('.photo-grid', panel)
+    var empty = $('.photo-gallery__empty', panel)
+    var more = $('.photo-gallery__more', panel)
+    var list = []
+    var shown = 0
+
+    function card(photo, i) {
+      return (
+        '<li style="--i: ' + (i % PAGE_SIZE) + '"><button type="button" class="photo-card" data-index="' + i + '" aria-label="View photo: ' +
+        escapeHtml(photo.caption || photo.alt) + '"><img alt="' + escapeHtml(photo.alt) + '" loading="lazy" decoding="async" />' +
+        '<span class="photo-card__fallback">' + LOTUS + 'Photo unavailable</span>' +
+        (photo.caption ? '<span class="photo-card__caption">' + escapeHtml(photo.caption) + '</span>' : '') +
+        '<span class="photo-card__zoom" aria-hidden="true">' + icon('expand', 1.8) + '</span></button></li>'
+      )
+    }
+
+    function showMore() {
+      var start = shown
+      shown = Math.min(list.length, shown + PAGE_SIZE)
+      grid.insertAdjacentHTML('beforeend', list.slice(start, shown).map(function (photo, n) {
+        return card(photo, start + n)
+      }).join(''))
+      $$('.photo-card', grid).slice(start).forEach(function (button) {
+        showImage($('img', button), list[Number(button.getAttribute('data-index'))], 'thumb', button)
+      })
+      more.hidden = shown >= list.length
+    }
+
+    grid.addEventListener('click', function (e) {
+      var button = e.target.closest('.photo-card[data-index]')
+      if (button) openViewer(list, Number(button.getAttribute('data-index')))
+    })
+    $('button', more).addEventListener('click', showMore)
+
+    return {
+      loading: function () {
+        grid.innerHTML = new Array(5).join('<li><span class="photo-card photo-card--skeleton"></span></li>')
+      },
+      show: function (photos, emptyTitle, emptyText) {
+        list = photos
+        shown = 0
+        grid.innerHTML = ''
+        empty.hidden = photos.length > 0
+        $('h3', empty).textContent = emptyTitle
+        $('p', empty).textContent = emptyText
+        more.hidden = true
+        showMore()
+      },
+    }
+  }
+
+  function photosIn(photos, galleryIds) {
+    return photos.filter(function (photo) {
+      return galleryIds.indexOf(photo.gallery) !== -1
+    })
+  }
+
+  function idsInGroup(group) {
+    return gallery.galleries
+      .filter(function (item) {
+        return item.group === group
+      })
+      .map(function (item) {
+        return item.id
+      })
+  }
+
+  /* ---------- Events gallery: category tabs ---------- */
+
+  var eventsRoot = $('#events-gallery')
+  var eventsTabs = $('.photo-gallery__tabs', eventsRoot)
+  var eventsPanel = $('.photo-gallery__panel', eventsRoot)
+  var eventsGrid = createPhotoGrid(eventsPanel)
+  var categories = gallery.galleries.filter(function (item) {
+    return item.group === 'events'
+  })
+  var eventPhotos = {}
+  var currentCategory = ''
+  var switchTimer = null
+
+  eventsTabs.innerHTML = categories
+    .map(function (item) {
+      return (
+        '<button type="button" role="tab" class="class-tab gallery-tab" id="events-tab-' + item.id + '" data-category="' + item.id +
+        '" aria-controls="events-panel" aria-selected="false" tabindex="-1">' + escapeHtml(item.name) + '<span class="gallery-tab__count"></span></button>'
+      )
+    })
+    .join('')
+  var categoryTabs = $$('.gallery-tab', eventsTabs)
+
+  function showCategory(id, moveFocus, animate) {
+    var item = categories.filter(function (c) {
+      return c.id === id
+    })[0]
+    if (!item || (id === currentCategory && animate)) return
+    currentCategory = id
+
+    categoryTabs.forEach(function (tab) {
+      var on = tab.getAttribute('data-category') === id
+      tab.classList.toggle('is-active', on)
+      tab.setAttribute('aria-selected', String(on))
+      tab.tabIndex = on ? 0 : -1
+      if (on && moveFocus) tab.focus()
+    })
+    eventsPanel.setAttribute('aria-labelledby', 'events-tab-' + id)
+
+    function fill() {
+      eventsGrid.show(eventPhotos[id] || [], 'Photos coming soon', item.name + ' photos will appear here soon. Please check back later.')
+      eventsPanel.classList.remove('is-leaving')
+    }
+    clearTimeout(switchTimer)
+    if (animate) {
+      // Fade the old photos out, then bring the new ones in
+      eventsPanel.classList.add('is-leaving')
+      switchTimer = setTimeout(fill, 200)
+    } else {
+      fill()
+    }
+  }
+
+  eventsTabs.addEventListener('click', function (e) {
+    var tab = e.target.closest('[data-category]')
+    if (tab) showCategory(tab.getAttribute('data-category'), false, true)
+  })
+
+  eventsTabs.addEventListener('keydown', function (e) {
+    var i = categoryTabs.indexOf(document.activeElement)
+    var next = null
+    if (e.key === 'ArrowRight') next = categoryTabs[(i + 1) % categoryTabs.length]
+    if (e.key === 'ArrowLeft') next = categoryTabs[(i - 1 + categoryTabs.length) % categoryTabs.length]
+    if (e.key === 'Home') next = categoryTabs[0]
+    if (e.key === 'End') next = categoryTabs[categoryTabs.length - 1]
+    if (next) {
+      e.preventDefault()
+      showCategory(next.getAttribute('data-category'), true, true)
+    }
+  })
+
+  /* ---------- Everyday gallery ---------- */
+
+  var everydayGrid = createPhotoGrid($('.photo-gallery__panel', $('#everyday-gallery')))
+
+  /* ---------- Fill both galleries once the photo list has loaded ---------- */
+
+  eventsGrid.loading()
+  everydayGrid.loading()
+
+  gallery.load().then(function (data) {
+    categories.forEach(function (item, n) {
+      eventPhotos[item.id] = photosIn(data.photos, [item.id])
+      $('.gallery-tab__count', categoryTabs[n]).textContent = eventPhotos[item.id].length || ''
+    })
+    // Open on the first category that has photos
+    var first = categories.filter(function (item) {
+      return eventPhotos[item.id].length
+    })[0] || categories[0]
+    if (first) showCategory(first.id, false, false)
+
+    everydayGrid.show(
+      photosIn(data.photos, idsInGroup('everyday')),
+      'Photos coming soon',
+      'Everyday moments from our classes and rehearsals will appear here soon.',
+    )
   })
 
   /* ---------- Connect LMS ---------- */
@@ -572,12 +775,18 @@
 
   /* ---------- Buttons that open popups ---------- */
 
+  // A photo button on the page (e.g. the achievement photo) opens its own image in the viewer;
+  // data-open-photo holds the caption
+  function openSinglePhoto(button) {
+    var img = $('img', button)
+    openViewer([{ src: img.getAttribute('src'), alt: img.alt, caption: button.getAttribute('data-open-photo') }], 0)
+  }
+
   document.addEventListener('click', function (e) {
-    var trigger = e.target.closest('[data-open-class], [data-open-photo], [data-open-gallery], [data-open-lms], [data-open-contact]')
+    var trigger = e.target.closest('[data-open-class], [data-open-photo], [data-open-lms], [data-open-contact]')
     if (!trigger) return
     if (trigger.hasAttribute('data-open-class')) openClass(trigger.getAttribute('data-open-class'), trigger.getAttribute('data-tab'))
-    else if (trigger.hasAttribute('data-open-photo')) openPhoto(Number(trigger.getAttribute('data-open-photo')))
-    else if (trigger.hasAttribute('data-open-gallery')) openDialog(galleryDialog)
+    else if (trigger.hasAttribute('data-open-photo')) openSinglePhoto(trigger)
     else if (trigger.hasAttribute('data-open-contact')) openDialog(contactDialog)
     else connectLms()
   })

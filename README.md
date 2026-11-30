@@ -18,9 +18,13 @@ already installed on this PC:
 
 | File | What it is |
 | --- | --- |
-| `index.html` | All page content: text, sections, footer, popups, gallery photos |
+| `index.html` | All page content: text, sections, footer, popups |
 | `assets/css/style.css` | All styling: colours, fonts, layout, mobile sizes |
-| `assets/js/main.js` | Menu, popups, gallery and photo viewer |
+| `assets/js/main.js` | Menu, popups, galleries and photo viewer |
+| `assets/js/gallery-data.js` | Gallery settings: Google Sheet link, gallery categories, backup photo list |
+| `assets/js/gallery.js` | Reads the photo list (Google Sheet) and understands Google Drive links |
+| `gallery-check.html` | Checks every gallery photo link (not linked from the site) |
+| `gallery-sheet-template.csv` | Starter rows to import into the Google Sheet |
 | `assets/images/` | Website photos and gold decorations |
 | `assets/fonts/` | Fonts (stored locally, so they work offline) |
 | `images/`, `amritha.png` | Your original photos and design — untouched |
@@ -41,8 +45,7 @@ already installed on this PC:
 - **Facebook / YouTube / Instagram** — in the footer of `index.html`, replace
   `<span class="is-disabled" ...>` with `<a href="YOUR-LINK" target="_blank" rel="noopener noreferrer" aria-label="Facebook">`
   (and the closing `</span>` with `</a>`).
-- **Gallery photos** — add/remove items in the "Full gallery" popup near the bottom of `index.html`;
-  the photo viewer picks them up automatically.
+- **Gallery photos** — no code editing: see [Gallery photos](#gallery-photos-google-drive--google-sheet) below.
 - **Hero slideshow** — the slides are in the `hero__slides` block at the top of `index.html`
   (slide 1: procession, slide 2: `hero-stage.webp`). Each image stays fully on screen for 8 seconds,
   with a short fade between them (visitors can also swipe on phones). To add a slide, copy a `<div class="hero__slide">`
@@ -50,16 +53,86 @@ already installed on this PC:
 - **Sitemap** — after changing the page, set `<lastmod>` in `sitemap.xml` to that date. When you add or
   remove photos, add or remove their `<image:image>` line there too.
 - **Colours** — the `:root` block near the top of `assets/css/style.css`.
-- **After editing `style.css` or `main.js`** — increase the `?v=` number on their links in the `<head>` of
+- **After editing a `.css` or `.js` file** — increase the `?v=` number on its link in the `<head>` of
   `index.html` (e.g. `?v=3` → `?v=4`) so visitors' browsers load the new version instead of a cached one.
+  `gallery-check.html` links `gallery-data.js` and `gallery.js` too — update the number there as well.
 
 Still cut out of the `amritha.png` mockup: the Arts card photo (`journey-arts.webp`). Replace it with
 a real photo by saving a new file under the same name (or update the file name in `index.html`).
 
-The first four photos in the "Full gallery" popup are also the four thumbnails shown on the page —
-keep the `data-open-photo` numbers in order (0, 1, 2 …) when you add or remove photos.
+## Gallery photos (Google Drive + Google Sheet)
+
+The gallery section has two parts:
+
+- **Events Gallery** — tabs for Wes Ceremony, Concert, Workshop and Events.
+- **Everyday Gallery** — daily practice, classes, rehearsals and behind-the-scenes photos.
+
+The photos are listed in a **Google Sheet**. The website reads the sheet each time the page opens, so adding,
+changing or removing a row updates the website — no code editing and no re-uploading. Until a sheet is connected,
+the website shows the photos listed in `assets/js/gallery-data.js` (also used as a backup if the sheet can't be reached).
+
+Why a Google Sheet: GitHub Pages only serves files — it can't save anything sent to it, so an "admin page" on the
+site itself could never keep new photos. A Google Sheet is free, saves changes permanently, works on a phone or
+computer, and only people the owner invites can edit it. A website can't list the photos inside a Google Drive
+folder, so each photo is added with its own link.
+
+### One-time setup (about 5 minutes)
+
+1. **Drive folder** — in Google Drive, create a folder such as "Amritha website photos". Share → General access →
+   **Anyone with the link** → **Viewer**. Photos uploaded into this folder are then shared the same way.
+2. **Sheet** — create a Google Sheet called "Amritha website gallery". File → Import → Upload
+   `gallery-sheet-template.csv` → **Replace current sheet**. This adds the heading row
+   (`Gallery`, `Photo link`, `Caption`, `Description (optional)`) and the photos the website shows today.
+3. **Dropdown (recommended)** — select column A (below the heading) → Data → Data validation → Dropdown with
+   `Wes Ceremony`, `Concert`, `Workshop`, `Events`, `Everyday`.
+4. **Share the sheet** — Share → General access → **Anyone with the link** → **Viewer** (the website needs this to
+   read it; nobody can edit without an invite). Add the people who manage photos as **Editors** by email.
+5. **Connect it** — copy the sheet's link (the address bar or Share → Copy link) into `sheetUrl` at the top of
+   `assets/js/gallery-data.js`. Raise the `?v=` number of `gallery-data.js` in `index.html` and `gallery-check.html`,
+   then publish the site (see [Putting it online](#putting-it-online)).
+6. **Check** — open `gallery-check.html` on the live site. It should say "Reading photos from the Google Sheet".
+
+### Adding a photo
+
+1. Upload the photo into the shared Drive folder.
+2. Right-click the photo (on a phone: ⋮) → Share → **Copy link**.
+3. In the sheet's next empty row: choose the **Gallery**, paste the **Photo link**, and optionally type a **Caption**
+   (shown on the photo) and a **Description** (read aloud by screen readers; the caption is used if empty).
+4. Reload the website. Rows lower in the sheet (the newest) appear first in their gallery.
+
+`Gallery` must be `Wes Ceremony`, `Concert`, `Workshop`, `Events` or `Everyday` (`Common` also works).
+
+- **Change** a photo or caption — edit its row.
+- **Remove** a photo — delete its row (right-click the row number → Delete row). The file stays in Drive.
+- **Order** — move rows up or down; the bottom row of each gallery is shown first.
+- **Check the links** — open `gallery-check.html` (e.g. `https://yuthi22.github.io/amrithaarts/gallery-check.html`).
+  It lists rows that were skipped and why, and every photo that doesn't load.
+
+### Which links work
+
+- ✓ A link to **one photo**: `https://drive.google.com/file/d/FILE-ID/view?usp=sharing` (also `…/open?id=…`,
+  `…/uc?id=…`). The photo must be shared as **Anyone with the link**.
+- ✓ A photo already in this website's folder, e.g. `assets/images/gallery-practice.jpg`, or a normal image address.
+- ✗ Folder links (`…/drive/folders/…`), Google Photos links, or photos whose sharing is **Restricted**.
+  Folder and Google Photos rows are skipped; a photo that can't load shows "Photo unavailable".
+
+### Good to know
+
+- Google Drive isn't built to be an image host, and it sometimes slows down or refuses when a page asks for many
+  photos at once. The site loads 8 photos per gallery at a time (more with "Show more photos"), only when they
+  scroll into view, and tries a second Drive address before giving up. If the galleries grow to hundreds of
+  photos, a dedicated image host such as Cloudinary is more reliable — the `Photo link` column accepts normal
+  image addresses too.
+- To rename, add or reorder the event categories, edit `galleries` in `assets/js/gallery-data.js`.
 
 ## Putting it online
 
-Upload the whole folder (or just `index.html` and `assets/`) to any static host —
-Netlify Drop, GitHub Pages, Cloudflare Pages or regular web hosting. No server code is needed.
+The site is plain files — no server code or build step. It works on any static host.
+
+**GitHub Pages** (https://yuthi22.github.io/amrithaarts/) publishes the `main` branch of
+https://github.com/Yuthi22/amrithaarts. To update it, commit the changed files and push to `main`
+(or on github.com: **Add file → Upload files** into the repository). The new version is live a minute or two later
+(progress shows in the repository's **Actions** tab). Photos added through the Google Sheet don't need this.
+
+**amrithaarts.lk (Hostinger)** — upload the changed files to `public_html` in Hostinger's File Manager:
+`index.html`, `gallery-check.html` and the `assets/` folder.

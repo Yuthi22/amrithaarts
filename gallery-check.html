@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Gallery Photo Check | Amritha School of Dance</title>
+    <link rel="icon" type="image/png" href="assets/images/favicon.png" />
+    <link rel="stylesheet" href="assets/css/style.css?v=5" />
+    <script src="assets/js/gallery-data.js?v=1" defer></script>
+    <script src="assets/js/gallery.js?v=1" defer></script>
+    <style>
+      /* Styles for this page only; colours and fonts come from style.css */
+      .check {
+        max-width: 900px;
+        padding-block: clamp(32px, 6vw, 64px);
+      }
+
+      .check h1 {
+        margin-bottom: 10px;
+      }
+
+      .check h2 {
+        margin: 36px 0 14px;
+        font-family: var(--font-serif);
+        font-weight: 600;
+        font-size: 1.6rem;
+        color: var(--brown-900);
+      }
+
+      .check__intro {
+        color: var(--ink-soft);
+      }
+
+      .check__note {
+        margin-top: 24px;
+        padding: 16px 18px;
+        border-radius: 14px;
+        border: 1px solid var(--line-gold);
+        background: rgba(255, 255, 255, 0.6);
+      }
+
+      .check__note--warn {
+        border-color: #d08a5a;
+        background: #fff1e6;
+      }
+
+      .check__note a,
+      .check__item a {
+        color: var(--gold-700);
+        text-decoration: underline;
+        overflow-wrap: anywhere;
+      }
+
+      .check__list {
+        display: grid;
+        gap: 10px;
+      }
+
+      .check__item {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+        padding: 10px;
+        border-radius: 14px;
+        border: 1px solid var(--line-gold-soft);
+        background: rgba(255, 255, 255, 0.6);
+      }
+
+      .check__thumb {
+        flex: none;
+        width: 72px;
+        height: 72px;
+        overflow: hidden;
+        border-radius: 10px;
+        background: var(--cream-200);
+      }
+
+      .check__thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .check__text {
+        min-width: 0;
+        font-size: 0.92rem;
+      }
+
+      .check__text strong {
+        color: var(--brown-900);
+      }
+
+      .check__status {
+        font-weight: 600;
+      }
+
+      .is-ok {
+        color: #2e7d4f;
+      }
+
+      .is-bad {
+        color: #b3471d;
+      }
+
+      .check__back {
+        margin-top: 40px;
+      }
+    </style>
+  </head>
+  <body class="bg-parchment">
+    <main class="container check">
+      <p class="highlights__kicker">Amritha School of Dance</p>
+      <h1 class="highlights__title">Gallery photo check</h1>
+      <p class="check__intro">
+        This page lists every photo in the website gallery and points out links that need fixing. It is not linked from the
+        website. After changing the Google Sheet, reload this page to check your changes.
+      </p>
+
+      <div class="check__note" id="check-source" aria-live="polite">Loading the photo list…</div>
+
+      <section id="check-problems" hidden>
+        <h2>Rows to fix (not shown on the website)</h2>
+        <ul class="check__list"></ul>
+      </section>
+
+      <section id="check-photos" hidden>
+        <h2>Photos on the website</h2>
+        <ul class="check__list"></ul>
+      </section>
+
+      <a class="btn btn-outline check__back" href="index.html#gallery">Back to the website</a>
+    </main>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        var gallery = window.AmrithaGallery
+        var source = document.getElementById('check-source')
+        var problemsBox = document.getElementById('check-problems')
+        var photosBox = document.getElementById('check-photos')
+
+        function el(tag, className, text) {
+          var node = document.createElement(tag)
+          if (className) node.className = className
+          if (text) node.textContent = text
+          return node
+        }
+
+        function galleryName(id) {
+          var match = gallery.galleries.filter(function (item) {
+            return item.id === id
+          })[0]
+          return match ? match.name : id
+        }
+
+        function linkTo(url) {
+          var a = el('a', '', url)
+          if (/^https?:\/\//i.test(url)) {
+            a.href = url
+            a.target = '_blank'
+            a.rel = 'noopener noreferrer'
+          } else {
+            a.href = url
+          }
+          return a
+        }
+
+        gallery.load().then(function (data) {
+          var where = data.source === 'sheet' ? 'Row ' : 'Photo '
+          var broken = 0
+          var checked = 0
+
+          // Where the list came from
+          source.textContent = ''
+          if (data.source === 'sheet') {
+            source.appendChild(document.createTextNode('Reading photos from the Google Sheet: '))
+            source.appendChild(linkTo(gallery.sheetUrl))
+          } else if (data.sheetError) {
+            source.classList.add('check__note--warn')
+            source.textContent =
+              'The Google Sheet could not be read, so the website is showing the backup photos from assets/js/gallery-data.js. ' + data.sheetError
+          } else {
+            source.textContent = 'No Google Sheet is connected yet, so the website shows the photos listed in assets/js/gallery-data.js.'
+          }
+          var summary = el('p', 'check__status')
+          source.appendChild(summary)
+          function updateSummary() {
+            function count(n, word) {
+              return n + ' ' + word + (n === 1 ? '' : 's')
+            }
+            summary.textContent =
+              count(data.photos.length, 'photo') +
+              (checked < data.photos.length ? ' (checking…)' : broken ? ', ' + broken + ' not loading' : ', all loading correctly') +
+              (data.problems.length ? ' · ' + count(data.problems.length, 'row') + ' to fix' : '')
+          }
+          updateSummary()
+
+          // Rows that were skipped
+          if (data.problems.length) {
+            problemsBox.hidden = false
+            data.problems.forEach(function (problem) {
+              var item = el('li', 'check__item')
+              var text = el('div', 'check__text')
+              text.appendChild(el('strong', '', where + problem.row + (problem.gallery ? ' · ' + problem.gallery : '')))
+              text.appendChild(el('div', 'is-bad', problem.reason))
+              if (problem.link) text.appendChild(linkTo(problem.link))
+              item.appendChild(text)
+              $list(problemsBox).appendChild(item)
+            })
+          }
+
+          // Every photo, with a live check that it loads
+          if (data.photos.length) photosBox.hidden = false
+          data.photos.forEach(function (photo) {
+            var item = el('li', 'check__item')
+            var thumb = el('div', 'check__thumb')
+            var img = el('img')
+            img.alt = ''
+            thumb.appendChild(img)
+            var text = el('div', 'check__text')
+            text.appendChild(el('strong', '', galleryName(photo.gallery) + (photo.caption ? ' · ' + photo.caption : '')))
+            text.appendChild(el('div', '', where + photo.row))
+            var status = el('div', 'check__status', 'Checking…')
+            text.appendChild(status)
+            text.appendChild(linkTo(photo.link))
+            item.appendChild(thumb)
+            item.appendChild(text)
+            $list(photosBox).appendChild(item)
+
+            gallery.loadImage(img, photo, 'thumb', function (ok) {
+              checked += 1
+              if (!ok) broken += 1
+              status.className = 'check__status ' + (ok ? 'is-ok' : 'is-bad')
+              status.textContent = ok
+                ? '✓ Shows correctly'
+                : photo.driveId
+                  ? '✗ Can’t be loaded. In Google Drive, set this file’s sharing to “Anyone with the link — Viewer”, and check the link is for a photo.'
+                  : '✗ Can’t be loaded. Check the file name or address.'
+              updateSummary()
+            })
+          })
+        })
+
+        function $list(section) {
+          return section.querySelector('.check__list')
+        }
+      })
+    </script>
+  </body>
+</html>
