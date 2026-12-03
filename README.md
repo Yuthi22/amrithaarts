@@ -49,9 +49,14 @@ already installed on this PC:
   (and the closing `</span>` with `</a>`).
 - **Gallery photos** — no code editing: see [Gallery photos](#gallery-photos-google-drive--google-sheet) below.
 - **Hero slideshow** — the slides are in the `hero__slides` block at the top of `index.html`
-  (slide 1: procession, slide 2: `hero-stage.webp`). Each image stays fully on screen for 8 seconds,
-  with a short fade between them (visitors can also swipe on phones). To add a slide, copy a `<div class="hero__slide">`
-  block. Change the timing with `HERO_INTERVAL` at the top of `assets/js/main.js` (8000 = 8 seconds).
+  (slides 1–4: the cover photos `hero-cover-2, 3, 1, 4.jpg`, slide 5: procession, slide 6: `hero-stage.webp`).
+  Slide 1 loads straight away; the others use `data-srcset` so they load after the rest of the page — when you
+  reorder slides, move `src`/`srcset`/`fetchpriority="high"` and the `is-active` class to the new first slide.
+  Each image stays fully on screen for 8 seconds, with a short fade between them (visitors can also swipe on phones).
+  Change the timing with `HERO_INTERVAL` at the top of `assets/js/main.js` (8000 = 8 seconds).
+  To add a photo slide, copy one of the cover-photo blocks. Use a web-sized copy of the photo — about 2400px wide
+  (~400 KB) plus a 1200px `-sm` copy for phones — not the camera original. Those slides sit on the right and fade into
+  cream behind the title; `--pos` / `--pos-mobile` on the image choose which part stays in view.
 - **Sitemap** — after changing the page, set `<lastmod>` in `sitemap.xml` to that date. When you add or
   remove photos, add or remove their `<image:image>` line there too.
 - **Colours** — the `:root` block near the top of `assets/css/style.css`.

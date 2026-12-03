@@ -830,7 +830,27 @@ footer[id] {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 0% 50%;
+  object-position: var(--pos, 0% 50%);
+}
+
+/* Cover photos: sit on the right and fade into cream, so the title stays on a clean background */
+.hero__cover--photo {
+  left: auto;
+  width: 74%;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.4) 12%, #000 30%);
+  mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.4) 12%, #000 30%);
+}
+
+/* Portrait photo: shown whole */
+.hero__cover--portrait {
+  width: auto;
+  aspect-ratio: 1601 / 2400;
+}
+
+.hero__veil--photo {
+  background:
+    linear-gradient(90deg, rgba(252, 247, 236, 0.6) 0%, rgba(252, 247, 236, 0.3) 32%, rgba(252, 247, 236, 0) 50%),
+    linear-gradient(0deg, rgba(249, 240, 221, 0.6) 0%, rgba(249, 240, 221, 0) 14%);
 }
 
 .hero__veil--stage {
@@ -1093,12 +1113,19 @@ footer[id] {
   .hero__cover {
     top: auto;
     height: 64%;
-    object-position: 60% 100%;
+    object-position: var(--pos-mobile, 60% 100%);
     -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 20%);
     mask-image: linear-gradient(180deg, transparent 0%, #000 20%);
   }
 
-  .hero__veil--stage {
+  .hero__cover--photo {
+    left: 0;
+    width: 100%;
+    aspect-ratio: auto;
+  }
+
+  .hero__veil--stage,
+  .hero__veil--photo {
     background: linear-gradient(0deg, rgba(249, 240, 221, 0.45) 0%, rgba(249, 240, 221, 0) 12%);
   }
 }

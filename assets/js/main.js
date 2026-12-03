@@ -192,6 +192,14 @@
   var heroTimer = null
   var heroPaused = false
 
+  // Photos of the later slides (data-srcset) start downloading once the rest of the page has loaded
+  window.addEventListener('load', function () {
+    $$('.hero img[data-srcset]').forEach(function (img) {
+      img.srcset = img.getAttribute('data-srcset')
+      img.removeAttribute('data-srcset')
+    })
+  })
+
   function showHeroSlide(i) {
     var next = (i + heroSlides.length) % heroSlides.length
     if (next === heroIndex) return

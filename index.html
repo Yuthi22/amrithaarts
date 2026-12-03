@@ -14,10 +14,10 @@
     <link rel="icon" type="image/png" href="assets/images/favicon.png" />
     <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png" />
     <!-- When you change style.css or main.js, increase the ?v= number so browsers load the new file -->
-    <link rel="stylesheet" href="assets/css/style.css?v=6" />
+    <link rel="stylesheet" href="assets/css/style.css?v=7" />
     <script src="assets/js/gallery-data.js?v=1" defer></script>
     <script src="assets/js/gallery.js?v=1" defer></script>
-    <script src="assets/js/main.js?v=7" defer></script>
+    <script src="assets/js/main.js?v=8" defer></script>
   </head>
   <body>
     <!-- Icon library: each icon below is reused with <svg><use href="#i-name" /></svg> -->
@@ -125,18 +125,78 @@
     <main id="main">
       <!-- =============================== HERO =============================== -->
       <section id="home" class="hero" aria-labelledby="hero-title">
-        <!-- Background slideshow. Add another slide by copying a <div class="hero__slide"> block. -->
+        <!-- Background slideshow. Add another slide by copying a <div class="hero__slide"> block.
+             Slide 1 loads straight away; the others use data-srcset so they load after the rest of the page.
+             --pos / --pos-mobile choose which part of a cover photo stays in view on computers / phones. -->
         <div class="hero__slides">
-          <!-- Slide 1: procession (shown first) -->
+          <!-- Slide 1: Kandyan dancer (shown first) -->
           <div class="hero__slide is-active">
+            <img
+              class="hero__cover hero__cover--photo"
+              src="assets/images/hero-cover-2-sm.jpg"
+              srcset="assets/images/hero-cover-2-sm.jpg 1200w, assets/images/hero-cover-2.jpg 2400w"
+              sizes="(max-width: 900px) 100vw, 74vw"
+              alt="A Kandyan dancer in the traditional silver ves costume, with other dancers in the background"
+              width="2400"
+              height="1601"
+              fetchpriority="high"
+              style="--pos: 60% 30%; --pos-mobile: 54% 30%"
+            />
+            <div class="hero__veil hero__veil--photo" aria-hidden="true"></div>
+          </div>
+
+          <!-- Slide 2: students leaping -->
+          <div class="hero__slide" aria-hidden="true">
+            <img
+              class="hero__cover hero__cover--photo"
+              data-srcset="assets/images/hero-cover-3-sm.jpg 1200w, assets/images/hero-cover-3.jpg 2400w"
+              sizes="(max-width: 900px) 100vw, 74vw"
+              alt="Amritha students in red and black leaping together during a dance class"
+              width="2400"
+              height="1601"
+              style="--pos: 78% 60%; --pos-mobile: 50% 70%"
+            />
+            <div class="hero__veil hero__veil--photo" aria-hidden="true"></div>
+          </div>
+
+          <!-- Slide 3: veena player -->
+          <div class="hero__slide" aria-hidden="true">
+            <img
+              class="hero__cover hero__cover--photo hero__cover--portrait"
+              data-srcset="assets/images/hero-cover-1-sm.jpg 800w, assets/images/hero-cover-1.jpg 1601w"
+              sizes="(max-width: 900px) 100vw, 45vw"
+              alt="A dancer in a white sari and gold jewellery holding a veena"
+              width="1601"
+              height="2400"
+              style="--pos-mobile: 50% 30%"
+            />
+            <div class="hero__veil hero__veil--photo" aria-hidden="true"></div>
+          </div>
+
+          <!-- Slide 4: students practising in rows -->
+          <div class="hero__slide" aria-hidden="true">
+            <img
+              class="hero__cover hero__cover--photo"
+              data-srcset="assets/images/hero-cover-4-sm.jpg 1200w, assets/images/hero-cover-4.jpg 2400w"
+              sizes="(max-width: 900px) 100vw, 74vw"
+              alt="Rows of Amritha students in red and black practising a dance pose in the studio"
+              width="2400"
+              height="1601"
+              style="--pos: 55% 70%; --pos-mobile: 50% 80%"
+            />
+            <div class="hero__veil hero__veil--photo" aria-hidden="true"></div>
+          </div>
+
+          <!-- Slide 5: procession -->
+          <div class="hero__slide" aria-hidden="true">
             <div class="hero__sky" aria-hidden="true"></div>
             <div class="hero__photo">
               <img
-                src="assets/images/hero-procession.jpg"
+                data-srcset="assets/images/hero-procession.jpg 1451w"
+                sizes="100vw"
                 alt="Amritha School of Dance students in traditional Sri Lankan costume walking together in procession"
                 width="1451"
                 height="1084"
-                fetchpriority="high"
               />
             </div>
             <div class="hero__veil" aria-hidden="true"></div>
@@ -144,15 +204,15 @@
             <img class="decor hero__leaf hero__leaf--right" src="assets/images/decor/leaf-branch-small.svg" alt="" />
           </div>
 
-          <!-- Slide 2: stage -->
+          <!-- Slide 6: stage -->
           <div class="hero__slide" aria-hidden="true">
             <img
               class="hero__cover"
-              src="assets/images/hero-stage.webp"
+              data-srcset="assets/images/hero-stage.webp 1672w"
+              sizes="100vw"
               alt="A traditional dancer in an ornate gold headdress in front of a gold circle, with dance students lined up behind"
               width="1672"
               height="941"
-              fetchpriority="low"
             />
             <div class="hero__veil hero__veil--stage" aria-hidden="true"></div>
           </div>
