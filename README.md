@@ -36,12 +36,14 @@ already installed on this PC:
 
 - **Text** — edit it directly in `index.html`.
 - **WhatsApp number, LMS link, class popup text** — top of `assets/js/main.js`
-  (`WHATSAPP_NUMBER`, `LMS_URL`, `CLASSES`). Phone/WhatsApp links in `index.html` use the same numbers.
+  (`WHATSAPP_NUMBER`, `LMS_URL`, `CLASSES`). Every WhatsApp link and button on the page uses `WHATSAPP_NUMBER`
+  automatically (the numbers written in `index.html` are only a fallback). Phone (`tel:`) links are in `index.html`.
   "Connect LMS" and both "View Classes" buttons go to `LMS_URL`; the hero "Explore Our Classes"
   button has its own `href` in `index.html`, so update both if the LMS address changes.
 - **Floating WhatsApp / Contact Us buttons** (bottom-right of every screen) — the buttons are in the
   "FLOATING BUTTONS" block of `index.html`, just after the footer. The WhatsApp button's ready-made
-  message is in its `href`. The Contact Us popup is the `contact-dialog` block at the bottom of `index.html`.
+  message is `WHATSAPP_CHAT_MESSAGE` at the top of `assets/js/main.js`; its "Chat with us" tooltip text is in
+  `index.html`. The Contact Us popup is the `contact-dialog` block at the bottom of `index.html`.
 - **Facebook / YouTube / Instagram** — in the footer of `index.html`, replace
   `<span class="is-disabled" ...>` with `<a href="YOUR-LINK" target="_blank" rel="noopener noreferrer" aria-label="Facebook">`
   (and the closing `</span>` with `</a>`).

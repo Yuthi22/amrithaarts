@@ -3428,6 +3428,7 @@ footer[id] {
 }
 
 .float-btn {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 12px;
@@ -3472,6 +3473,50 @@ footer[id] {
   width: 44px;
   height: 44px;
   border-radius: 50%;
+  transition: transform 0.35s var(--ease);
+}
+
+.float-btn:hover .float-btn__icon {
+  transform: scale(1.08) rotate(-8deg);
+}
+
+/* "Chat with us" bubble to the left of the WhatsApp button */
+.float-btn__tooltip {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 12px);
+  padding: 7px 13px;
+  border-radius: 10px;
+  background: var(--brown-900);
+  color: #fff4dd;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  white-space: nowrap;
+  box-shadow: var(--shadow-soft);
+  opacity: 0;
+  transform: translate(6px, -50%);
+  pointer-events: none;
+  transition:
+    opacity 0.25s,
+    transform 0.25s var(--ease);
+}
+
+.float-btn__tooltip::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  margin-top: -6px;
+  border: 6px solid transparent;
+  border-left-color: var(--brown-900);
+}
+
+.float-btn:hover .float-btn__tooltip,
+.float-btn:focus-visible .float-btn__tooltip {
+  opacity: 1;
+  transform: translate(0, -50%);
 }
 
 .float-btn__icon svg {
@@ -3492,6 +3537,13 @@ footer[id] {
 .float-btn--contact .float-btn__icon svg {
   width: 20px;
   height: 20px;
+}
+
+/* Tablets: room under the footer so the buttons don't cover its last lines */
+@media (max-width: 1100px) {
+  .site-footer {
+    padding-bottom: 160px;
+  }
 }
 
 /* Phones: round icon buttons only (the label stays for screen readers) */
@@ -3519,7 +3571,7 @@ footer[id] {
 
   /* Room under the footer so the buttons don't cover the copyright line */
   .site-footer {
-    padding-bottom: 130px;
+    padding-bottom: 150px;
   }
 }
 

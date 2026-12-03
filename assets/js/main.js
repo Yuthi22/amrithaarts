@@ -7,8 +7,14 @@
      Settings you can edit
      ================================================================== */
 
-  /** WhatsApp number in international format, digits only. */
-  var WHATSAPP_NUMBER = '94716413221'
+  /**
+   * WhatsApp number in international format, digits only. Every WhatsApp link and button on the
+   * page uses this number (the numbers written in index.html are only a fallback).
+   */
+  var WHATSAPP_NUMBER = '94717770071'
+
+  /** Message filled in when a visitor taps the floating WhatsApp button. */
+  var WHATSAPP_CHAT_MESSAGE = 'Hello! I’m interested in your services. Could you please provide more information?'
 
   /** Paste the student LMS address here. While empty, "Connect LMS" shows a "coming soon" notice. */
   var LMS_URL = 'https://lms.amrithaarts.lk'
@@ -112,6 +118,18 @@
     void el.offsetWidth
     el.style.animation = ''
   }
+
+  /* ==================================================================
+     WhatsApp links: point every wa.me link at WHATSAPP_NUMBER, keeping its
+     message. The floating button (data-whatsapp-chat) gets WHATSAPP_CHAT_MESSAGE.
+     ================================================================== */
+
+  $$('a[href^="https://wa.me/"]').forEach(function (link) {
+    var message = link.hasAttribute('data-whatsapp-chat')
+      ? WHATSAPP_CHAT_MESSAGE
+      : new URL(link.href).searchParams.get('text')
+    link.href = whatsappLink(message)
+  })
 
   /* ==================================================================
      Header: solid background after scrolling + highlight current section
