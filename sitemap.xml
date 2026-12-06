@@ -10,7 +10,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://amrithaarts.lk/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-06</lastmod>
 
     <!-- Hero slideshow -->
     <image:image><image:loc>https://amrithaarts.lk/assets/images/hero-procession.jpg</image:loc></image:image>
@@ -33,6 +33,7 @@
     <!-- Classes -->
     <image:image><image:loc>https://amrithaarts.lk/assets/images/class-eastern.jpg</image:loc></image:image>
     <image:image><image:loc>https://amrithaarts.lk/assets/images/class-ballet.jpg</image:loc></image:image>
+    <image:image><image:loc>https://amrithaarts.lk/assets/images/class-timetable.webp</image:loc></image:image>
 
     <!-- Gallery -->
     <image:image><image:loc>https://amrithaarts.lk/assets/images/gallery-stage-trio.jpg</image:loc></image:image>

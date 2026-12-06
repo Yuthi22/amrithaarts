@@ -14,7 +14,7 @@
     <link rel="icon" type="image/png" href="assets/images/favicon.png" />
     <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png" />
     <!-- When you change style.css or main.js, increase the ?v= number so browsers load the new file -->
-    <link rel="stylesheet" href="assets/css/style.css?v=7" />
+    <link rel="stylesheet" href="assets/css/style.css?v=8" />
     <script src="assets/js/gallery-data.js?v=2" defer></script>
     <script src="assets/js/gallery.js?v=2" defer></script>
     <script src="assets/js/main.js?v=8" defer></script>
@@ -573,6 +573,53 @@
                 </div>
               </div>
             </article>
+          </div>
+
+          <!-- Class timetable. To change it, replace assets/images/class-timetable.webp with the new poster
+               (same name) and update the text table below, which screen readers and search engines read. -->
+          <div class="timetable" data-reveal>
+            <header>
+              <p class="highlights__kicker">Weekly Schedule</p>
+              <h3 class="timetable__title">Class Timetable</h3>
+              <p class="timetable__lead">Tap the timetable to see it full size.</p>
+            </header>
+            <button type="button" class="timetable__poster" data-open-photo="Class timetable" aria-label="View the class timetable full size">
+              <img
+                src="assets/images/class-timetable.webp"
+                alt="Amritha School of Dance class timetable, in Sinhala"
+                width="1122"
+                height="1402"
+                loading="lazy"
+              />
+              <span class="timetable__zoom" aria-hidden="true">
+                <svg class="icon" style="--sw: 1.8" viewBox="0 0 24 24" width="24" height="24"><use href="#i-expand" /></svg>
+              </span>
+            </button>
+            <a class="timetable__open" href="assets/images/class-timetable.webp" target="_blank" rel="noopener">Open the timetable image</a>
+
+            <table class="visually-hidden">
+              <caption>අමරිතා නර්තන පාසල — පන්ති කාලසටහන (Amritha School of Dance class timetable)</caption>
+              <thead>
+                <tr><th scope="col">දිනය (Day)</th><th scope="col">පන්තිය (Class)</th><th scope="col">වේලාව (Time)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>සෙනසුරාදා (Saturday)</td><td>පුංචි පාද A</td><td>9.00 – 10.30</td></tr>
+                <tr><td>සෙනසුරාදා (Saturday)</td><td>පුංචි පාද B</td><td>2.00 – 3.30</td></tr>
+                <tr><td>සෙනසුරාදා (Saturday)</td><td>(6/11) ශ්‍රේණි</td><td>10.30 – 12.30</td></tr>
+                <tr><td>සෙනසුරාදා (Saturday)</td><td>සියලු වයස් පිරිමි ළමුන්</td><td>12.30 – 2.00</td></tr>
+                <tr><td>සෙනසුරාදා (Saturday)</td><td>(2026 / 2027 A/L)</td><td>3.30 – 5.30</td></tr>
+                <tr><td>ඉරිදා (Sunday)</td><td>පුංචි පාද</td><td>3.30 – 5.00</td></tr>
+                <tr><td>අඟහරුවාදා (Tuesday)</td><td>(6/11) ශ්‍රේණි</td><td>2.30 – 4.00</td></tr>
+                <tr><td>අඟහරුවාදා (Tuesday)</td><td>අමතර</td><td>4.00 – 6.00</td></tr>
+                <tr><td>බදාදා (Wednesday)</td><td>සුපර් ක්ලාස් (පුංචි පාද)</td><td>2.30 – 4.00</td></tr>
+                <tr><td>බදාදා (Wednesday)</td><td>සුපර් ක්ලාස්</td><td>4.00 – 6.00</td></tr>
+                <tr><td>බ්‍රහස්පතින්දා (Thursday)</td><td>(6/11) ශ්‍රේණි</td><td>2.30 – 4.00 / 4.00 – 6.00</td></tr>
+                <tr><td>සිකුරාදා (Friday)</td><td>(6/11) ශ්‍රේණි තියරි</td><td>2.30 – 4.00</td></tr>
+                <tr><td>සිකුරාදා (Friday)</td><td>(12/13) ශ්‍රේණි තියරි</td><td>4.00 – 6.00</td></tr>
+                <tr><td>සෙනසුරාදා (Saturday)</td><td>පේරන්ට්ස් ක්ලාස් (Parents' class)</td><td>3.30 – 5.30</td></tr>
+                <tr><td>ඉරිදා (Sunday)</td><td>පේරන්ට්ස් ක්ලාස් (Parents' class)</td><td>5.00 – 6.30</td></tr>
+              </tbody>
+            </table>
           </div>
         </div>
 

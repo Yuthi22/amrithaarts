@@ -48,6 +48,9 @@ already installed on this PC:
   `<span class="is-disabled" ...>` with `<a href="YOUR-LINK" target="_blank" rel="noopener noreferrer" aria-label="Facebook">`
   (and the closing `</span>` with `</a>`).
 - **Gallery photos** — no code editing: see [Gallery photos](#gallery-photos-google-drive--google-sheet) below.
+- **Class timetable** — the poster under the class cards is `assets/images/class-timetable.webp`. To change it, save
+  the new poster under the same name (about 1100px wide is plenty), then update the hidden text table right below it
+  in `index.html` (the "Class timetable" block), which screen readers and Google read.
 - **Hero slideshow** — the slides are in the `hero__slides` block at the top of `index.html`
   (slides 1–4: the cover photos `hero-cover-2, 3, 1, 4.jpg`, slide 5: procession, slide 6: `hero-stage.webp`).
   Slide 1 loads straight away; the others use `data-srcset` so they load after the rest of the page — when you

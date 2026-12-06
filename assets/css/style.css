@@ -2262,6 +2262,107 @@ footer[id] {
   margin-top: 24px;
 }
 
+/* ---------- Class timetable (poster image) ---------- */
+
+.timetable {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  max-width: 1200px;
+  margin: clamp(48px, 6vw, 80px) auto 0;
+  padding-top: clamp(40px, 5vw, 56px);
+  border-top: 1px solid var(--line-gold-soft);
+  text-align: center;
+}
+
+.timetable__title {
+  margin-top: 6px;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: clamp(2rem, 3.4vw, 2.6rem);
+  line-height: 1.1;
+  color: #201a12;
+}
+
+.timetable__lead {
+  margin-top: 8px;
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: 1.14rem;
+  color: var(--ink-soft);
+}
+
+.timetable__poster {
+  position: relative;
+  display: block;
+  width: min(100%, 520px);
+  overflow: hidden;
+  border-radius: 18px;
+  border: 1px solid var(--line-gold);
+  background: #fffdf8;
+  box-shadow: var(--shadow-card);
+  transition:
+    transform 0.35s var(--ease),
+    box-shadow 0.35s var(--ease);
+}
+
+.timetable__poster img {
+  width: 100%;
+  height: auto;
+}
+
+.timetable__poster:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 30px 56px -28px rgba(92, 60, 18, 0.55),
+    0 2px 8px rgba(92, 60, 18, 0.08);
+}
+
+.timetable__zoom {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(30, 20, 6, 0.55);
+  border: 1px solid rgba(241, 210, 124, 0.6);
+  color: #f6dc94;
+  opacity: 0;
+  transform: scale(0.9);
+  transition:
+    opacity 0.3s,
+    transform 0.3s var(--ease);
+}
+
+.timetable__zoom svg {
+  width: 20px;
+  height: 20px;
+}
+
+.timetable__poster:hover .timetable__zoom,
+.timetable__poster:focus-visible .timetable__zoom {
+  opacity: 1;
+  transform: none;
+}
+
+/* Touch screens have no hover, so the zoom sign stays visible */
+@media (hover: none) {
+  .timetable__zoom {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.timetable__open {
+  font-size: 0.92rem;
+  color: var(--gold-700);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 /* ---------- Responsive ---------- */
 
 @media (max-width: 900px) {
