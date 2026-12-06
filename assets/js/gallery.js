@@ -99,6 +99,12 @@
     })
     .join(', ')
 
+  // Crop positions from gallery-data.js, so those photos keep them when listed in the sheet
+  var knownPositions = {}
+  ;(config.photos || []).forEach(function (photo) {
+    if (photo.position) knownPositions[photo.image] = photo.position
+  })
+
   /**
    * Turn one entry ({ gallery, image, caption, alt, position }) into a photo,
    * or explain what is wrong with it.
@@ -132,7 +138,7 @@
         link: link,
         caption: caption,
         alt: String(entry.alt || '').trim() || caption || gallery.name + ' — Amritha School of Dance',
-        position: entry.position || '',
+        position: entry.position || knownPositions[link] || '',
         row: row,
       },
     }

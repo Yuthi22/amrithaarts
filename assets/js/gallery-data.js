@@ -10,7 +10,7 @@
      * sheet's Share button). While empty, the site shows the `photos` listed below.
      * The sheet must be shared as "Anyone with the link — Viewer".
      */
-    sheetUrl: '',
+    sheetUrl: 'https://docs.google.com/spreadsheets/d/19C3IbIKetdCN6PaykYSMHix0UsuwDC4WuKX5Uoh7CB0/edit?usp=sharing',
 
     /** true: rows added at the bottom of the sheet appear first on the website. */
     newestFirst: true,
