@@ -12,6 +12,13 @@
      */
     sheetUrl: 'https://docs.google.com/spreadsheets/d/19C3IbIKetdCN6PaykYSMHix0UsuwDC4WuKX5Uoh7CB0/edit?usp=sharing',
 
+    /**
+     * Google API key for the Google Drive API (README → "Whole folders"). With it, a row can
+     * hold a link to a shared Drive folder and every photo in that folder is shown.
+     * While empty, folder links are skipped and photos must be added one by one.
+     */
+    driveApiKey: '',
+
     /** true: rows added at the bottom of the sheet appear first on the website. */
     newestFirst: true,
 

@@ -23,8 +23,16 @@
     return match ? match[1] : ''
   }
 
+  /** Folder ID from a Google Drive folder link; '' if it isn't one. */
+  function driveFolderId(link) {
+    var match = String(link || '')
+      .trim()
+      .match(/^https?:\/\/drive\.google\.com\/(?:drive\/(?:u\/\d+\/)?folders\/|[^#]*[?&]folderid=)([-\w]{10,})/i)
+    return match ? match[1] : ''
+  }
+
   function isDriveFolder(link) {
-    return /^https?:\/\/drive\.google\.com\/(?:drive\/(?:u\/\d+\/)?folders\/|[^#]*[?&]folderid=)/i.test(String(link || '').trim())
+    return driveFolderId(link) !== ''
   }
 
   /**
@@ -106,18 +114,33 @@
   })
 
   /**
-   * Turn one entry ({ gallery, image, caption, alt, position }) into a photo,
-   * or explain what is wrong with it.
+   * Turn one entry ({ gallery, image, caption, alt, position }) into a photo, a folder
+   * whose photos still have to be listed, or an explanation of what is wrong with it.
    */
   function toPhoto(entry, row) {
     var link = String(entry.image || '').trim()
     var gallery = findGallery(entry.gallery)
+    var folderId = driveFolderId(link)
     var problem = null
 
     if (!link) problem = 'No photo link.'
     else if (!gallery) problem = 'Unknown gallery “' + String(entry.gallery || '').trim() + '”. Use one of: ' + galleryNames + '.'
-    else if (isDriveFolder(link)) problem = 'This is a link to a folder. Open the folder, then copy the link of each photo (Share → Copy link).'
+    else if (folderId && !config.driveApiKey) problem = 'Folder links aren’t switched on yet: the website needs a Google Drive key (see README → Whole folders). Until then, add the photos one by one.'
     else if (/^https?:\/\/(?:photos\.app\.goo\.gl|photos\.google\.com)/i.test(link)) problem = 'Google Photos links can’t be shown. Upload the photo to Google Drive and use its Drive link.'
+
+    if (!problem && folderId) {
+      var albumCaption = String(entry.caption || '').trim()
+      return {
+        folder: {
+          id: folderId,
+          gallery: gallery,
+          caption: albumCaption,
+          alt: String(entry.alt || '').trim() || albumCaption || gallery.name + ' — Amritha School of Dance',
+          link: link,
+          row: row,
+        },
+      }
+    }
 
     var driveId = problem ? '' : driveFileId(link)
     if (!problem && !driveId && /^https?:\/\/(?:drive|docs)\.google\.com\//i.test(link)) {
@@ -144,14 +167,97 @@
     }
   }
 
-  function collect(entries, firstRow) {
-    var result = { photos: [], problems: [] }
-    entries.forEach(function (entry, i) {
-      var item = toPhoto(entry, i + firstRow)
-      if (item.photo) result.photos.push(item.photo)
-      else result.problems.push(item.problem)
+  /* ==================================================================
+     Whole Google Drive folders (needs driveApiKey in gallery-data.js)
+     ================================================================== */
+
+  function driveError(status, body) {
+    var message = (body && body.error && body.error.message) || ''
+    if (status === 400 && /api key/i.test(message)) return 'The Google Drive key in gallery-data.js isn’t valid.'
+    if (status === 403 && /referer|referrer/i.test(message)) return 'The Google Drive key doesn’t allow this website’s address. Add it under “Website restrictions” for the key in Google Cloud.'
+    if (status === 403 && /has not been used|disabled|not enabled/i.test(message)) return 'The Google Drive API isn’t switched on for this key. Enable “Google Drive API” in Google Cloud.'
+    if (status === 404) return 'Folder not found. Check the link and that the folder is shared as “Anyone with the link — Viewer”.'
+    return 'Google Drive answered with error ' + status + (message ? ': ' + message : '.')
+  }
+
+  /** Every photo in a shared Drive folder, sorted by file name. */
+  function listFolder(folderId) {
+    var files = []
+    function page(token) {
+      var url =
+        'https://www.googleapis.com/drive/v3/files' +
+        '?q=' + encodeURIComponent("'" + folderId + "' in parents and mimeType contains 'image/' and trashed = false") +
+        '&fields=' + encodeURIComponent('nextPageToken,files(id,name)') +
+        '&orderBy=name_natural&pageSize=1000&supportsAllDrives=true&includeItemsFromAllDrives=true' +
+        '&key=' + encodeURIComponent(config.driveApiKey) +
+        (token ? '&pageToken=' + encodeURIComponent(token) : '')
+      return fetch(url).then(function (response) {
+        return response
+          .json()
+          .catch(function () {
+            return {}
+          })
+          .then(function (body) {
+            if (!response.ok) throw new Error(driveError(response.status, body))
+            files = files.concat(body.files || [])
+            return body.nextPageToken && files.length < 5000 ? page(body.nextPageToken) : files
+          })
+      })
+    }
+    return page('')
+  }
+
+  /**
+   * Entries → { photos, problems }, in entry order. Folder entries are replaced by the
+   * photos inside them (each gets the row's gallery, caption and description).
+   */
+  function build(entries) {
+    var problems = []
+    var items = []
+    entries.forEach(function (entry) {
+      var item = toPhoto(entry, entry.row)
+      if (item.problem) problems.push(item.problem)
+      else items.push(item)
     })
-    return result
+
+    return Promise.all(
+      items.map(function (item) {
+        if (item.photo) return [item.photo]
+        var folder = item.folder
+        function fail(reason) {
+          problems.push({ row: folder.row, link: folder.link, gallery: folder.gallery.name, reason: reason })
+          return []
+        }
+        return listFolder(folder.id).then(
+          function (files) {
+            if (!files.length) {
+              return fail('No photos found in this folder. Check it is shared as “Anyone with the link — Viewer” and that the photos are directly inside it (not in sub-folders).')
+            }
+            return files.map(function (file) {
+              return {
+                gallery: folder.gallery.id,
+                driveId: file.id,
+                src: '',
+                link: 'https://drive.google.com/file/d/' + file.id + '/view',
+                caption: folder.caption,
+                alt: folder.alt,
+                position: '',
+                row: folder.row,
+                fileName: file.name,
+              }
+            })
+          },
+          function (error) {
+            return fail(error && error.message && error.message !== 'Failed to fetch' ? error.message : 'Google Drive could not be reached.')
+          },
+        )
+      }),
+    ).then(function (lists) {
+      problems.sort(function (a, b) {
+        return a.row - b.row
+      })
+      return { photos: [].concat.apply([], lists), problems: problems }
+    })
   }
 
   /* ==================================================================
@@ -245,10 +351,16 @@
   }
 
   function fromLocal(note) {
-    var result = collect(config.photos || [], 1)
-    result.source = 'local'
-    if (note) result.sheetError = note
-    return result
+    var entries = (config.photos || []).map(function (photo, i) {
+      var entry = Object.create(photo)
+      entry.row = i + 1
+      return entry
+    })
+    return build(entries).then(function (result) {
+      result.source = 'local'
+      if (note) result.sheetError = note
+      return result
+    })
   }
 
   /**
@@ -256,9 +368,9 @@
    * If the sheet can't be read, the photos in gallery-data.js are used instead.
    */
   function load() {
-    if (!config.sheetUrl) return Promise.resolve(fromLocal())
+    if (!config.sheetUrl) return fromLocal()
     var url = sheetCsvUrl(config.sheetUrl)
-    if (!url) return Promise.resolve(fromLocal('The sheetUrl in gallery-data.js is not a Google Sheets link.'))
+    if (!url) return fromLocal('The sheetUrl in gallery-data.js is not a Google Sheets link.')
 
     return fetch(url, { cache: 'no-store' })
       .then(function (response) {
@@ -269,26 +381,28 @@
         if (/^\s*</.test(text)) throw new Error('Google returned a web page instead of the sheet.')
         var entries = rowsToEntries(parseCsv(text))
         if (config.newestFirst) entries.reverse()
-        var result = { photos: [], problems: [] }
-        entries.forEach(function (entry) {
-          var item = toPhoto(entry, entry.row)
-          if (item.photo) result.photos.push(item.photo)
-          else result.problems.push(item.problem)
-        })
-        result.source = 'sheet'
-        return result
+        return entries
       })
-      .catch(function (error) {
-        var reason = error && error.message && error.message !== 'Failed to fetch' ? error.message : 'The sheet could not be reached.'
-        if (window.console) console.warn('Gallery: using the photos in gallery-data.js. ' + reason)
-        return fromLocal(error && error.isLayout ? reason : reason + ' Check that the sheet is shared as “Anyone with the link — Viewer”.')
-      })
+      .then(
+        function (entries) {
+          return build(entries).then(function (result) {
+            result.source = 'sheet'
+            return result
+          })
+        },
+        function (error) {
+          var reason = error && error.message && error.message !== 'Failed to fetch' ? error.message : 'The sheet could not be reached.'
+          if (window.console) console.warn('Gallery: using the photos in gallery-data.js. ' + reason)
+          return fromLocal(error && error.isLayout ? reason : reason + ' Check that the sheet is shared as “Anyone with the link — Viewer”.')
+        },
+      )
   }
 
   window.AmrithaGallery = {
     galleries: config.galleries,
     sheetUrl: config.sheetUrl,
     driveFileId: driveFileId,
+    driveFolderId: driveFolderId,
     isDriveFolder: isDriveFolder,
     imageSources: imageSources,
     loadImage: loadImage,

@@ -123,8 +123,36 @@ folder, so each photo is added with its own link.
 - ✓ A link to **one photo**: `https://drive.google.com/file/d/FILE-ID/view?usp=sharing` (also `…/open?id=…`,
   `…/uc?id=…`). The photo must be shared as **Anyone with the link**.
 - ✓ A photo already in this website's folder, e.g. `assets/images/gallery-practice.jpg`, or a normal image address.
-- ✗ Folder links (`…/drive/folders/…`), Google Photos links, or photos whose sharing is **Restricted**.
-  Folder and Google Photos rows are skipped; a photo that can't load shows "Photo unavailable".
+- ✓ A link to a **whole folder** (`https://drive.google.com/drive/folders/FOLDER-ID`), once the Google Drive key is
+  set up (see [Whole folders](#whole-folders) below). Until then folder rows are skipped.
+- ✗ Google Photos links, or photos whose sharing is **Restricted**. Google Photos rows are skipped; a photo that
+  can't load shows "Photo unavailable".
+
+### Whole folders
+
+One row can show **every photo in a Google Drive folder**: put the folder's link in `Photo link`, choose the
+`Gallery`, and optionally add a `Caption` / `Description` (used for every photo in that folder — e.g. "Annual Concert
+2026"). Photos are shown in file-name order. To add more later, just upload them into the same folder: no new row
+needed. Share the folder as **Anyone with the link — Viewer**; photos inside sub-folders are not included.
+
+A website can't look inside a Drive folder on its own, so this uses the **Google Drive API** with a free **API key**.
+The key only lets the website see files that are already shared publicly. One-time setup (about 5 minutes, signed in
+with the school's Google account):
+
+1. Open https://console.cloud.google.com/ and accept the terms if asked. No billing account is needed.
+2. Click the project picker at the top → **New project** → name it `Amritha website` → **Create**, then select it.
+3. **APIs & Services → Library**, search **Google Drive API**, open it and click **Enable**.
+4. **APIs & Services → Credentials → Create credentials → API key**. Copy the key (it starts with `AIza`).
+5. Click the new key to edit it:
+   - **Application restrictions → Websites**, add: `https://yuthi22.github.io/*`, `https://amrithaarts.lk/*`,
+     `https://www.amrithaarts.lk/*` and, for testing on this PC, `http://localhost:5173/*`.
+   - **API restrictions → Restrict key → Google Drive API**. Click **Save**.
+6. Paste the key into `driveApiKey` near the top of `assets/js/gallery-data.js`, raise the `?v=` number of
+   `gallery-data.js` in `index.html` and `gallery-check.html`, and publish the site.
+7. Open `gallery-check.html`: folder rows list each photo "from folder: …", or say exactly what to fix.
+
+Because of the website restrictions, the key is safe to have in the website's code: it only works on these
+addresses and only for the Drive API.
 
 ### Good to know
 
