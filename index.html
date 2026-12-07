@@ -17,7 +17,7 @@
     <link rel="stylesheet" href="assets/css/style.css?v=12" />
     <script src="assets/js/gallery-data.js?v=3" defer></script>
     <script src="assets/js/gallery.js?v=4" defer></script>
-    <script src="assets/js/main.js?v=9" defer></script>
+    <script src="assets/js/main.js?v=10" defer></script>
   </head>
   <body>
     <!-- Icon library: each icon below is reused with <svg><use href="#i-name" /></svg> -->
@@ -67,8 +67,8 @@
         <nav class="main-nav" aria-label="Main">
           <ul>
             <li><a href="#home" class="is-active" aria-current="true">Home</a></li>
-            <li><a href="#about">About</a></li>
             <li><a href="#classes">Classes</a></li>
+            <li><a href="#about">About</a></li>
             <li><a href="#gallery">Gallery</a></li>
             <li><a href="#contact">Contact</a></li>
           </ul>
@@ -100,8 +100,8 @@
         <nav aria-label="Mobile">
           <ul>
             <li><a href="#home" class="is-active" aria-current="true">Home <svg class="icon lotus mobile-menu__lotus" viewBox="0 0 48 32" aria-hidden="true"><use href="#i-lotus" /></svg></a></li>
-            <li><a href="#about">About <svg class="icon lotus mobile-menu__lotus" viewBox="0 0 48 32" aria-hidden="true"><use href="#i-lotus" /></svg></a></li>
             <li><a href="#classes">Classes <svg class="icon lotus mobile-menu__lotus" viewBox="0 0 48 32" aria-hidden="true"><use href="#i-lotus" /></svg></a></li>
+            <li><a href="#about">About <svg class="icon lotus mobile-menu__lotus" viewBox="0 0 48 32" aria-hidden="true"><use href="#i-lotus" /></svg></a></li>
             <li><a href="#gallery">Gallery <svg class="icon lotus mobile-menu__lotus" viewBox="0 0 48 32" aria-hidden="true"><use href="#i-lotus" /></svg></a></li>
             <li><a href="#contact">Contact <svg class="icon lotus mobile-menu__lotus" viewBox="0 0 48 32" aria-hidden="true"><use href="#i-lotus" /></svg></a></li>
           </ul>
@@ -237,6 +237,247 @@
             </a>
           </div>
         </div>
+      </section>
+
+      <!-- =============================== TEACHING PHILOSOPHY + CREATIVE JOURNEY =============================== -->
+      <section class="programmes bg-parchment" aria-label="Teaching philosophy and programmes">
+        <img class="decor programmes__leaf programmes__leaf--tr" src="assets/images/decor/leaf-branch.svg" alt="" />
+        <img class="decor programmes__leaf programmes__leaf--bl" src="assets/images/decor/leaf-branch-small.svg" alt="" />
+        <img class="decor programmes__leaf programmes__leaf--br" src="assets/images/decor/leaf-branch-small.svg" alt="" />
+
+        <div class="container programmes__grid">
+          <div class="philosophy" data-reveal>
+            <p class="kicker">
+              Teaching Philosophy
+              <svg class="icon lotus kicker__lotus" viewBox="0 0 48 32" aria-hidden="true"><use href="#i-lotus" /></svg>
+              <span class="kicker__line"></span>
+            </p>
+            <h2 class="philosophy__title">Learning Beyond <br />The Classroom</h2>
+            <p class="philosophy__intro">
+              We believe in a balanced approach to education, combining practical experience with strong theoretical understanding. Our
+              teaching methods include:
+            </p>
+            <ul class="philosophy__list">
+              <li class="method">
+                <span class="method__icon"><svg class="icon" style="--sw: 1.5" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><use href="#i-presentation" /></svg></span>
+                <p><strong>Practical Learning</strong> — demonstrations, guided practice, rehearsals and hands-on sessions.</p>
+              </li>
+              <li class="method">
+                <span class="method__icon"><svg class="icon" style="--sw: 1.5" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><use href="#i-book-open" /></svg></span>
+                <p><strong>Theoretical Learning</strong> — understanding the principles, concepts, history and knowledge behind each subject.</p>
+              </li>
+              <li class="method">
+                <span class="method__icon"><svg class="icon" style="--sw: 1.5" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><use href="#i-users" /></svg></span>
+                <p><strong>Activity-Based Learning</strong> — games, creative tasks, group activities, projects, challenges and interactive exercises.</p>
+              </li>
+              <li class="method">
+                <span class="method__icon"><svg class="icon" style="--sw: 1.5" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><use href="#i-star" /></svg></span>
+                <p><strong>Performance &amp; Project-Based Learning</strong> — applying acquired knowledge and skills through performances, presentations and practical projects.</p>
+              </li>
+              <li class="method">
+                <span class="method__icon"><svg class="icon" style="--sw: 1.5" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><use href="#i-heart" /></svg></span>
+                <p><strong>Student-Centred Learning</strong> — supporting individual progress, creativity, confidence and different learning abilities.</p>
+              </li>
+            </ul>
+          </div>
+
+          <div class="journey">
+            <div data-reveal>
+              <p class="kicker">
+                Our Classes
+                <span class="kicker__line kicker__line--short"></span>
+                <svg class="icon lotus kicker__lotus" viewBox="0 0 48 32" aria-hidden="true"><use href="#i-lotus" /></svg>
+                <span class="kicker__line"></span>
+              </p>
+              <h2 class="journey__title">Explore Your Creative Journey</h2>
+            </div>
+
+            <ul class="journey__cards">
+              <li data-reveal>
+                <a class="journey-card" href="#classes" aria-label="Dance: Traditional, Contemporary, Ballet and more — see classes">
+                  <span class="journey-card__media">
+                    <img src="assets/images/journey-dance.jpg" alt="Dancer in traditional Sri Lankan costume and headdress" width="1200" height="800" loading="lazy" style="object-position: 42% 50%" />
+                  </span>
+                  <span class="journey-card__icon" aria-hidden="true"><svg class="icon lotus" style="--sw: 1.6" viewBox="0 0 48 32"><use href="#i-lotus" /></svg></span>
+                  <span class="journey-card__title">Dance</span>
+                  <span class="journey-card__rule" aria-hidden="true"></span>
+                  <span class="journey-card__lines">Traditional · Contemporary<br />Ballet &amp; More</span>
+                </a>
+              </li>
+              <li data-reveal style="--reveal-delay: 0.1s">
+                <a class="journey-card" href="#contact" aria-label="Music: Vocal, Instrumental, Traditional and Modern — contact us">
+                  <span class="journey-card__media">
+                    <img src="assets/images/journey-music.jpg" alt="Hands playing a traditional drum beside a microphone" width="1048" height="724" loading="lazy" style="object-position: 72% 50%" />
+                  </span>
+                  <span class="journey-card__icon" aria-hidden="true"><svg class="icon" style="--sw: 1.5" viewBox="0 0 24 24" width="24" height="24"><use href="#i-music" /></svg></span>
+                  <span class="journey-card__title">Music</span>
+                  <span class="journey-card__rule" aria-hidden="true"></span>
+                  <span class="journey-card__lines">Vocal · Instrumental<br />Traditional &amp; Modern</span>
+                </a>
+              </li>
+              <li data-reveal style="--reveal-delay: 0.2s">
+                <a class="journey-card" href="#contact" aria-label="Child Development: Creative Activities and Life Skills — contact us">
+                  <span class="journey-card__media">
+                    <img src="assets/images/journey-child.jpg" alt="Young children doing a creative activity together" width="1100" height="1076" loading="lazy" />
+                  </span>
+                  <span class="journey-card__icon" aria-hidden="true"><svg class="icon" style="--sw: 1.5" viewBox="0 0 24 24" width="24" height="24"><use href="#i-users" /></svg></span>
+                  <span class="journey-card__title">Child Development</span>
+                  <span class="journey-card__rule" aria-hidden="true"></span>
+                  <span class="journey-card__lines">Creative Activities<br />&amp; Life Skills</span>
+                </a>
+              </li>
+              <li data-reveal style="--reveal-delay: 0.3s">
+                <a class="journey-card" href="#contact" aria-label="Arts: Visual Arts, Crafts and Creative Expression — contact us">
+                  <span class="journey-card__media">
+                    <img src="assets/images/journey-arts.webp" alt="A hand painting with bright colours" width="800" height="730" loading="lazy" />
+                  </span>
+                  <span class="journey-card__icon" aria-hidden="true"><svg class="icon" style="--sw: 1.5" viewBox="0 0 24 24" width="24" height="24"><use href="#i-palette" /></svg></span>
+                  <span class="journey-card__title">Arts</span>
+                  <span class="journey-card__rule" aria-hidden="true"></span>
+                  <span class="journey-card__lines">Visual Arts · Crafts<br />Creative Expression</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <img class="decor programmes__wave" src="assets/images/decor/gold-wave.svg" alt="" />
+      </section>
+
+      <!-- =============================== CLASSES =============================== -->
+      <section id="classes" class="classes bg-parchment" aria-labelledby="classes-title">
+        <img class="decor classes__mandala classes__mandala--tl" src="assets/images/decor/mandala.svg" alt="" />
+        <img class="decor classes__mandala classes__mandala--br" src="assets/images/decor/mandala.svg" alt="" />
+        <img class="decor classes__leaf classes__leaf--left" src="assets/images/decor/leaf-branch.svg" alt="" />
+        <img class="decor classes__leaf classes__leaf--right" src="assets/images/decor/leaf-branch.svg" alt="" />
+
+        <div class="container">
+          <header class="classes__head" data-reveal>
+            <h2 id="classes-title" class="classes__title"><span>Classes</span></h2>
+            <svg class="icon lotus classes__lotus" viewBox="0 0 48 32" aria-hidden="true"><use href="#i-lotus" /></svg>
+          </header>
+
+          <div class="classes__grid">
+            <!-- Eastern -->
+            <article class="class-card" aria-labelledby="class-eastern-title" data-reveal>
+              <div class="class-card__media">
+                <img src="assets/images/class-eastern.jpg" alt="Eastern dancer in a red and gold costume performing a graceful pose" width="913" height="326" loading="lazy" style="object-position: 60% 0" />
+              </div>
+              <div class="class-card__body">
+                <h3 id="class-eastern-title" class="class-card__title">Eastern</h3>
+                <div class="class-card__meta">
+                  <div class="class-meta">
+                    <svg class="icon class-meta__icon" style="--sw: 1.4" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><use href="#i-users" /></svg>
+                    <div><span class="class-meta__label">Medium</span><strong>Sinhala &amp; English</strong></div>
+                  </div>
+                  <span class="class-card__divider" aria-hidden="true"></span>
+                  <div class="class-meta">
+                    <svg class="icon class-meta__icon" style="--sw: 1.4" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><use href="#i-user" /></svg>
+                    <div>
+                      <span class="class-meta__label">Ages</span><strong>3 – 18</strong>
+                      <span class="class-meta__note">After A/L, Adults &amp; Teachers</span>
+                    </div>
+                  </div>
+                </div>
+                <ul class="class-card__chips" aria-label="Eastern class types">
+                  <li><button type="button" class="chip" data-open-class="eastern" data-tab="theory"><svg class="icon" style="--sw: 1.6" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><use href="#i-book-open" /></svg> Theory</button></li>
+                  <li><button type="button" class="chip" data-open-class="eastern" data-tab="practical"><svg class="icon" style="--sw: 1.6" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><use href="#i-person-standing" /></svg> Practical</button></li>
+                  <li><button type="button" class="chip" data-open-class="eastern" data-tab="paper"><svg class="icon" style="--sw: 1.6" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><use href="#i-file-text" /></svg> Paper Classes</button></li>
+                </ul>
+                <div class="class-card__footer">
+                  <button type="button" class="btn btn-brown" data-open-lms>
+                    View Classes
+                    <svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><use href="#i-arrow-right" /></svg>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Ballet -->
+            <article class="class-card" aria-labelledby="class-ballet-title" data-reveal style="--reveal-delay: 0.15s">
+              <div class="class-card__media">
+                <img src="assets/images/class-ballet.jpg" alt="Ballerina in a white tutu performing an arabesque" width="926" height="330" loading="lazy" style="object-position: 10% 0" />
+              </div>
+              <div class="class-card__body">
+                <h3 id="class-ballet-title" class="class-card__title">Ballet</h3>
+                <div class="class-card__meta">
+                  <div class="class-meta">
+                    <svg class="icon class-meta__icon" style="--sw: 1.4" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><use href="#i-users" /></svg>
+                    <div><span class="class-meta__label">Medium</span><strong>Sinhala &amp; English</strong></div>
+                  </div>
+                  <span class="class-card__divider" aria-hidden="true"></span>
+                  <div class="class-meta">
+                    <svg class="icon class-meta__icon" style="--sw: 1.4" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><use href="#i-user" /></svg>
+                    <div>
+                      <span class="class-meta__label">Ages</span><strong>3 – 18</strong>
+                      <span class="class-meta__note">After A/L, Adults &amp; Teachers</span>
+                    </div>
+                  </div>
+                </div>
+                <ul class="class-card__chips" aria-label="Ballet class types">
+                  <li><button type="button" class="chip" data-open-class="ballet" data-tab="theory"><svg class="icon" style="--sw: 1.6" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><use href="#i-book-open" /></svg> Theory</button></li>
+                  <li><button type="button" class="chip" data-open-class="ballet" data-tab="practical"><svg class="icon" style="--sw: 1.6" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><use href="#i-person-standing" /></svg> Practical</button></li>
+                  <li><button type="button" class="chip" data-open-class="ballet" data-tab="paper"><svg class="icon" style="--sw: 1.6" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><use href="#i-file-text" /></svg> Paper Classes</button></li>
+                </ul>
+                <div class="class-card__footer">
+                  <button type="button" class="btn btn-brown" data-open-lms>
+                    View Classes
+                    <svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><use href="#i-arrow-right" /></svg>
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Class timetable. To change it, replace assets/images/class-timetable.webp with the new poster
+               (same name) and update the text table below, which screen readers and search engines read. -->
+          <div class="timetable" data-reveal>
+            <header>
+              <p class="highlights__kicker">Weekly Schedule</p>
+              <h3 class="timetable__title">Class Timetable</h3>
+              <p class="timetable__lead">Tap the timetable to see it full size.</p>
+            </header>
+            <button type="button" class="timetable__poster" data-open-photo="Class timetable" aria-label="View the class timetable full size">
+              <img
+                src="assets/images/class-timetable.webp"
+                alt="Amritha Arts and Development class timetable, in Sinhala"
+                width="1122"
+                height="1402"
+                loading="lazy"
+              />
+              <span class="timetable__zoom" aria-hidden="true">
+                <svg class="icon" style="--sw: 1.8" viewBox="0 0 24 24" width="24" height="24"><use href="#i-expand" /></svg>
+              </span>
+            </button>
+            <a class="timetable__open" href="assets/images/class-timetable.webp" target="_blank" rel="noopener">Open the timetable image</a>
+
+            <table class="visually-hidden">
+              <caption>අමරිතා නර්තන පාසල — පන්ති කාලසටහන (Amritha Arts and Development class timetable)</caption>
+              <thead>
+                <tr><th scope="col">දිනය (Day)</th><th scope="col">පන්තිය (Class)</th><th scope="col">වේලාව (Time)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>සෙනසුරාදා (Saturday)</td><td>පුංචි පාද A</td><td>9.00 – 10.30</td></tr>
+                <tr><td>සෙනසුරාදා (Saturday)</td><td>පුංචි පාද B</td><td>2.00 – 3.30</td></tr>
+                <tr><td>සෙනසුරාදා (Saturday)</td><td>(6/11) ශ්‍රේණි</td><td>10.30 – 12.30</td></tr>
+                <tr><td>සෙනසුරාදා (Saturday)</td><td>සියලු වයස් පිරිමි ළමුන්</td><td>12.30 – 2.00</td></tr>
+                <tr><td>සෙනසුරාදා (Saturday)</td><td>(2026 / 2027 A/L)</td><td>3.30 – 5.30</td></tr>
+                <tr><td>ඉරිදා (Sunday)</td><td>පුංචි පාද</td><td>3.30 – 5.00</td></tr>
+                <tr><td>අඟහරුවාදා (Tuesday)</td><td>(6/11) ශ්‍රේණි</td><td>2.30 – 4.00</td></tr>
+                <tr><td>අඟහරුවාදා (Tuesday)</td><td>අමතර</td><td>4.00 – 6.00</td></tr>
+                <tr><td>බදාදා (Wednesday)</td><td>සුපර් ක්ලාස් (පුංචි පාද)</td><td>2.30 – 4.00</td></tr>
+                <tr><td>බදාදා (Wednesday)</td><td>සුපර් ක්ලාස්</td><td>4.00 – 6.00</td></tr>
+                <tr><td>බ්‍රහස්පතින්දා (Thursday)</td><td>(6/11) ශ්‍රේණි</td><td>2.30 – 4.00 / 4.00 – 6.00</td></tr>
+                <tr><td>සිකුරාදා (Friday)</td><td>(6/11) ශ්‍රේණි තියරි</td><td>2.30 – 4.00</td></tr>
+                <tr><td>සිකුරාදා (Friday)</td><td>(12/13) ශ්‍රේණි තියරි</td><td>4.00 – 6.00</td></tr>
+                <tr><td>සෙනසුරාදා (Saturday)</td><td>පේරන්ට්ස් ක්ලාස් (Parents' class)</td><td>3.30 – 5.30</td></tr>
+                <tr><td>ඉරිදා (Sunday)</td><td>පේරන්ට්ස් ක්ලාස් (Parents' class)</td><td>5.00 – 6.30</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <img class="decor classes__wave" src="assets/images/decor/gold-wave.svg" alt="" />
       </section>
 
       <!-- =============================== MEET OUR PRINCIPAL =============================== -->
@@ -385,247 +626,6 @@
         <img class="decor principal__wave" src="assets/images/decor/gold-wave.svg" alt="" />
       </section>
 
-      <!-- =============================== CLASSES =============================== -->
-      <section id="classes" class="classes bg-parchment" aria-labelledby="classes-title">
-        <img class="decor classes__mandala classes__mandala--tl" src="assets/images/decor/mandala.svg" alt="" />
-        <img class="decor classes__mandala classes__mandala--br" src="assets/images/decor/mandala.svg" alt="" />
-        <img class="decor classes__leaf classes__leaf--left" src="assets/images/decor/leaf-branch.svg" alt="" />
-        <img class="decor classes__leaf classes__leaf--right" src="assets/images/decor/leaf-branch.svg" alt="" />
-
-        <div class="container">
-          <header class="classes__head" data-reveal>
-            <h2 id="classes-title" class="classes__title"><span>Classes</span></h2>
-            <svg class="icon lotus classes__lotus" viewBox="0 0 48 32" aria-hidden="true"><use href="#i-lotus" /></svg>
-          </header>
-
-          <div class="classes__grid">
-            <!-- Eastern -->
-            <article class="class-card" aria-labelledby="class-eastern-title" data-reveal>
-              <div class="class-card__media">
-                <img src="assets/images/class-eastern.jpg" alt="Eastern dancer in a red and gold costume performing a graceful pose" width="913" height="326" loading="lazy" style="object-position: 60% 0" />
-              </div>
-              <div class="class-card__body">
-                <h3 id="class-eastern-title" class="class-card__title">Eastern</h3>
-                <div class="class-card__meta">
-                  <div class="class-meta">
-                    <svg class="icon class-meta__icon" style="--sw: 1.4" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><use href="#i-users" /></svg>
-                    <div><span class="class-meta__label">Medium</span><strong>Sinhala &amp; English</strong></div>
-                  </div>
-                  <span class="class-card__divider" aria-hidden="true"></span>
-                  <div class="class-meta">
-                    <svg class="icon class-meta__icon" style="--sw: 1.4" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><use href="#i-user" /></svg>
-                    <div>
-                      <span class="class-meta__label">Ages</span><strong>3 – 18</strong>
-                      <span class="class-meta__note">After A/L, Adults &amp; Teachers</span>
-                    </div>
-                  </div>
-                </div>
-                <ul class="class-card__chips" aria-label="Eastern class types">
-                  <li><button type="button" class="chip" data-open-class="eastern" data-tab="theory"><svg class="icon" style="--sw: 1.6" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><use href="#i-book-open" /></svg> Theory</button></li>
-                  <li><button type="button" class="chip" data-open-class="eastern" data-tab="practical"><svg class="icon" style="--sw: 1.6" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><use href="#i-person-standing" /></svg> Practical</button></li>
-                  <li><button type="button" class="chip" data-open-class="eastern" data-tab="paper"><svg class="icon" style="--sw: 1.6" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><use href="#i-file-text" /></svg> Paper Classes</button></li>
-                </ul>
-                <div class="class-card__footer">
-                  <button type="button" class="btn btn-brown" data-open-lms>
-                    View Classes
-                    <svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><use href="#i-arrow-right" /></svg>
-                  </button>
-                </div>
-              </div>
-            </article>
-
-            <!-- Ballet -->
-            <article class="class-card" aria-labelledby="class-ballet-title" data-reveal style="--reveal-delay: 0.15s">
-              <div class="class-card__media">
-                <img src="assets/images/class-ballet.jpg" alt="Ballerina in a white tutu performing an arabesque" width="926" height="330" loading="lazy" style="object-position: 10% 0" />
-              </div>
-              <div class="class-card__body">
-                <h3 id="class-ballet-title" class="class-card__title">Ballet</h3>
-                <div class="class-card__meta">
-                  <div class="class-meta">
-                    <svg class="icon class-meta__icon" style="--sw: 1.4" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><use href="#i-users" /></svg>
-                    <div><span class="class-meta__label">Medium</span><strong>Sinhala &amp; English</strong></div>
-                  </div>
-                  <span class="class-card__divider" aria-hidden="true"></span>
-                  <div class="class-meta">
-                    <svg class="icon class-meta__icon" style="--sw: 1.4" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><use href="#i-user" /></svg>
-                    <div>
-                      <span class="class-meta__label">Ages</span><strong>3 – 18</strong>
-                      <span class="class-meta__note">After A/L, Adults &amp; Teachers</span>
-                    </div>
-                  </div>
-                </div>
-                <ul class="class-card__chips" aria-label="Ballet class types">
-                  <li><button type="button" class="chip" data-open-class="ballet" data-tab="theory"><svg class="icon" style="--sw: 1.6" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><use href="#i-book-open" /></svg> Theory</button></li>
-                  <li><button type="button" class="chip" data-open-class="ballet" data-tab="practical"><svg class="icon" style="--sw: 1.6" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><use href="#i-person-standing" /></svg> Practical</button></li>
-                  <li><button type="button" class="chip" data-open-class="ballet" data-tab="paper"><svg class="icon" style="--sw: 1.6" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><use href="#i-file-text" /></svg> Paper Classes</button></li>
-                </ul>
-                <div class="class-card__footer">
-                  <button type="button" class="btn btn-brown" data-open-lms>
-                    View Classes
-                    <svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><use href="#i-arrow-right" /></svg>
-                  </button>
-                </div>
-              </div>
-            </article>
-          </div>
-
-          <!-- Class timetable. To change it, replace assets/images/class-timetable.webp with the new poster
-               (same name) and update the text table below, which screen readers and search engines read. -->
-          <div class="timetable" data-reveal>
-            <header>
-              <p class="highlights__kicker">Weekly Schedule</p>
-              <h3 class="timetable__title">Class Timetable</h3>
-              <p class="timetable__lead">Tap the timetable to see it full size.</p>
-            </header>
-            <button type="button" class="timetable__poster" data-open-photo="Class timetable" aria-label="View the class timetable full size">
-              <img
-                src="assets/images/class-timetable.webp"
-                alt="Amritha Arts and Development class timetable, in Sinhala"
-                width="1122"
-                height="1402"
-                loading="lazy"
-              />
-              <span class="timetable__zoom" aria-hidden="true">
-                <svg class="icon" style="--sw: 1.8" viewBox="0 0 24 24" width="24" height="24"><use href="#i-expand" /></svg>
-              </span>
-            </button>
-            <a class="timetable__open" href="assets/images/class-timetable.webp" target="_blank" rel="noopener">Open the timetable image</a>
-
-            <table class="visually-hidden">
-              <caption>අමරිතා නර්තන පාසල — පන්ති කාලසටහන (Amritha Arts and Development class timetable)</caption>
-              <thead>
-                <tr><th scope="col">දිනය (Day)</th><th scope="col">පන්තිය (Class)</th><th scope="col">වේලාව (Time)</th></tr>
-              </thead>
-              <tbody>
-                <tr><td>සෙනසුරාදා (Saturday)</td><td>පුංචි පාද A</td><td>9.00 – 10.30</td></tr>
-                <tr><td>සෙනසුරාදා (Saturday)</td><td>පුංචි පාද B</td><td>2.00 – 3.30</td></tr>
-                <tr><td>සෙනසුරාදා (Saturday)</td><td>(6/11) ශ්‍රේණි</td><td>10.30 – 12.30</td></tr>
-                <tr><td>සෙනසුරාදා (Saturday)</td><td>සියලු වයස් පිරිමි ළමුන්</td><td>12.30 – 2.00</td></tr>
-                <tr><td>සෙනසුරාදා (Saturday)</td><td>(2026 / 2027 A/L)</td><td>3.30 – 5.30</td></tr>
-                <tr><td>ඉරිදා (Sunday)</td><td>පුංචි පාද</td><td>3.30 – 5.00</td></tr>
-                <tr><td>අඟහරුවාදා (Tuesday)</td><td>(6/11) ශ්‍රේණි</td><td>2.30 – 4.00</td></tr>
-                <tr><td>අඟහරුවාදා (Tuesday)</td><td>අමතර</td><td>4.00 – 6.00</td></tr>
-                <tr><td>බදාදා (Wednesday)</td><td>සුපර් ක්ලාස් (පුංචි පාද)</td><td>2.30 – 4.00</td></tr>
-                <tr><td>බදාදා (Wednesday)</td><td>සුපර් ක්ලාස්</td><td>4.00 – 6.00</td></tr>
-                <tr><td>බ්‍රහස්පතින්දා (Thursday)</td><td>(6/11) ශ්‍රේණි</td><td>2.30 – 4.00 / 4.00 – 6.00</td></tr>
-                <tr><td>සිකුරාදා (Friday)</td><td>(6/11) ශ්‍රේණි තියරි</td><td>2.30 – 4.00</td></tr>
-                <tr><td>සිකුරාදා (Friday)</td><td>(12/13) ශ්‍රේණි තියරි</td><td>4.00 – 6.00</td></tr>
-                <tr><td>සෙනසුරාදා (Saturday)</td><td>පේරන්ට්ස් ක්ලාස් (Parents' class)</td><td>3.30 – 5.30</td></tr>
-                <tr><td>ඉරිදා (Sunday)</td><td>පේරන්ට්ස් ක්ලාස් (Parents' class)</td><td>5.00 – 6.30</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <img class="decor classes__wave" src="assets/images/decor/gold-wave.svg" alt="" />
-      </section>
-
-      <!-- =============================== TEACHING PHILOSOPHY + CREATIVE JOURNEY =============================== -->
-      <section class="programmes bg-parchment" aria-label="Teaching philosophy and programmes">
-        <img class="decor programmes__leaf programmes__leaf--tr" src="assets/images/decor/leaf-branch.svg" alt="" />
-        <img class="decor programmes__leaf programmes__leaf--bl" src="assets/images/decor/leaf-branch-small.svg" alt="" />
-        <img class="decor programmes__leaf programmes__leaf--br" src="assets/images/decor/leaf-branch-small.svg" alt="" />
-
-        <div class="container programmes__grid">
-          <div class="philosophy" data-reveal>
-            <p class="kicker">
-              Teaching Philosophy
-              <svg class="icon lotus kicker__lotus" viewBox="0 0 48 32" aria-hidden="true"><use href="#i-lotus" /></svg>
-              <span class="kicker__line"></span>
-            </p>
-            <h2 class="philosophy__title">Learning Beyond <br />The Classroom</h2>
-            <p class="philosophy__intro">
-              We believe in a balanced approach to education, combining practical experience with strong theoretical understanding. Our
-              teaching methods include:
-            </p>
-            <ul class="philosophy__list">
-              <li class="method">
-                <span class="method__icon"><svg class="icon" style="--sw: 1.5" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><use href="#i-presentation" /></svg></span>
-                <p><strong>Practical Learning</strong> — demonstrations, guided practice, rehearsals and hands-on sessions.</p>
-              </li>
-              <li class="method">
-                <span class="method__icon"><svg class="icon" style="--sw: 1.5" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><use href="#i-book-open" /></svg></span>
-                <p><strong>Theoretical Learning</strong> — understanding the principles, concepts, history and knowledge behind each subject.</p>
-              </li>
-              <li class="method">
-                <span class="method__icon"><svg class="icon" style="--sw: 1.5" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><use href="#i-users" /></svg></span>
-                <p><strong>Activity-Based Learning</strong> — games, creative tasks, group activities, projects, challenges and interactive exercises.</p>
-              </li>
-              <li class="method">
-                <span class="method__icon"><svg class="icon" style="--sw: 1.5" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><use href="#i-star" /></svg></span>
-                <p><strong>Performance &amp; Project-Based Learning</strong> — applying acquired knowledge and skills through performances, presentations and practical projects.</p>
-              </li>
-              <li class="method">
-                <span class="method__icon"><svg class="icon" style="--sw: 1.5" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><use href="#i-heart" /></svg></span>
-                <p><strong>Student-Centred Learning</strong> — supporting individual progress, creativity, confidence and different learning abilities.</p>
-              </li>
-            </ul>
-          </div>
-
-          <div class="journey">
-            <div data-reveal>
-              <p class="kicker">
-                Our Classes
-                <span class="kicker__line kicker__line--short"></span>
-                <svg class="icon lotus kicker__lotus" viewBox="0 0 48 32" aria-hidden="true"><use href="#i-lotus" /></svg>
-                <span class="kicker__line"></span>
-              </p>
-              <h2 class="journey__title">Explore Your Creative Journey</h2>
-            </div>
-
-            <ul class="journey__cards">
-              <li data-reveal>
-                <a class="journey-card" href="#classes" aria-label="Dance: Traditional, Contemporary, Ballet and more — see classes">
-                  <span class="journey-card__media">
-                    <img src="assets/images/journey-dance.jpg" alt="Dancer in traditional Sri Lankan costume and headdress" width="1200" height="800" loading="lazy" style="object-position: 42% 50%" />
-                  </span>
-                  <span class="journey-card__icon" aria-hidden="true"><svg class="icon lotus" style="--sw: 1.6" viewBox="0 0 48 32"><use href="#i-lotus" /></svg></span>
-                  <span class="journey-card__title">Dance</span>
-                  <span class="journey-card__rule" aria-hidden="true"></span>
-                  <span class="journey-card__lines">Traditional · Contemporary<br />Ballet &amp; More</span>
-                </a>
-              </li>
-              <li data-reveal style="--reveal-delay: 0.1s">
-                <a class="journey-card" href="#contact" aria-label="Music: Vocal, Instrumental, Traditional and Modern — contact us">
-                  <span class="journey-card__media">
-                    <img src="assets/images/journey-music.jpg" alt="Hands playing a traditional drum beside a microphone" width="1048" height="724" loading="lazy" style="object-position: 72% 50%" />
-                  </span>
-                  <span class="journey-card__icon" aria-hidden="true"><svg class="icon" style="--sw: 1.5" viewBox="0 0 24 24" width="24" height="24"><use href="#i-music" /></svg></span>
-                  <span class="journey-card__title">Music</span>
-                  <span class="journey-card__rule" aria-hidden="true"></span>
-                  <span class="journey-card__lines">Vocal · Instrumental<br />Traditional &amp; Modern</span>
-                </a>
-              </li>
-              <li data-reveal style="--reveal-delay: 0.2s">
-                <a class="journey-card" href="#contact" aria-label="Child Development: Creative Activities and Life Skills — contact us">
-                  <span class="journey-card__media">
-                    <img src="assets/images/journey-child.jpg" alt="Young children doing a creative activity together" width="1100" height="1076" loading="lazy" />
-                  </span>
-                  <span class="journey-card__icon" aria-hidden="true"><svg class="icon" style="--sw: 1.5" viewBox="0 0 24 24" width="24" height="24"><use href="#i-users" /></svg></span>
-                  <span class="journey-card__title">Child Development</span>
-                  <span class="journey-card__rule" aria-hidden="true"></span>
-                  <span class="journey-card__lines">Creative Activities<br />&amp; Life Skills</span>
-                </a>
-              </li>
-              <li data-reveal style="--reveal-delay: 0.3s">
-                <a class="journey-card" href="#contact" aria-label="Arts: Visual Arts, Crafts and Creative Expression — contact us">
-                  <span class="journey-card__media">
-                    <img src="assets/images/journey-arts.webp" alt="A hand painting with bright colours" width="800" height="730" loading="lazy" />
-                  </span>
-                  <span class="journey-card__icon" aria-hidden="true"><svg class="icon" style="--sw: 1.5" viewBox="0 0 24 24" width="24" height="24"><use href="#i-palette" /></svg></span>
-                  <span class="journey-card__title">Arts</span>
-                  <span class="journey-card__rule" aria-hidden="true"></span>
-                  <span class="journey-card__lines">Visual Arts · Crafts<br />Creative Expression</span>
-                </a>
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <img class="decor programmes__wave" src="assets/images/decor/gold-wave.svg" alt="" />
-      </section>
-
       <!-- =============================== ACHIEVEMENTS + GALLERIES =============================== -->
       <section id="gallery" class="highlights bg-parchment" aria-label="Achievements and gallery">
         <img class="decor highlights__leaf highlights__leaf--tl" src="assets/images/decor/leaf-branch-small.svg" alt="" />
@@ -717,13 +717,8 @@
             </li>
             <li>
               <svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><use href="#i-map-pin" /></svg>
-              <a
-                href="https://wa.me/94717770071?text=Hello%20Amritha%20Arts%20and%20Development%2C%20could%20you%20please%20send%20me%20your%20location%3F"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Location: sent via WhatsApp on request"
-                >Sent via WhatsApp</a
-              >
+              <!-- Google Business profile (map, directions and reviews) -->
+              <a href="https://share.google/4dfnsoSEM7ODvMXMQ" target="_blank" rel="noopener noreferrer" aria-label="Location: find us on Google Maps">Find us on Google Maps</a>
             </li>
             <li>
               <svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><use href="#i-mail" /></svg>
@@ -937,13 +932,9 @@
             </a>
           </li>
           <li>
-            <a
-              href="https://wa.me/94717770071?text=Hello%20Amritha%20Arts%20and%20Development%2C%20could%20you%20please%20send%20me%20your%20location%3F"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <a href="https://share.google/4dfnsoSEM7ODvMXMQ" target="_blank" rel="noopener noreferrer">
               <span class="contact-list__icon"><svg class="icon" style="--sw: 1.8" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><use href="#i-map-pin" /></svg></span>
-              <span class="contact-list__text"><span class="contact-list__label">Location</span><span class="contact-list__value">Sent via WhatsApp on request</span></span>
+              <span class="contact-list__text"><span class="contact-list__label">Location</span><span class="contact-list__value">Find us on Google Maps</span></span>
               <svg class="icon contact-list__arrow" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><use href="#i-chevron-right" /></svg>
             </a>
           </li>

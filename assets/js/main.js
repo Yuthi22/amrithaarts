@@ -86,7 +86,8 @@
      ================================================================== */
 
   var TABS = ['theory', 'practical', 'paper']
-  var SECTIONS = ['home', 'about', 'classes', 'gallery', 'contact']
+  // In page order: the menu highlights the last of these whose top has scrolled past
+  var SECTIONS = ['home', 'classes', 'about', 'gallery', 'contact']
   var root = document.documentElement
 
   function $(selector, scope) {
