@@ -1,4 +1,4 @@
-/* Amritha School of Dance — gallery data: reads the photo list (Google Sheet or
+/* Amritha Arts and Development — gallery data: reads the photo list (Google Sheet or
    gallery-data.js), understands Google Drive links and loads the images.
    Used by main.js (the website) and gallery-check.html (the link checker). */
 ;(function () {
@@ -135,7 +135,7 @@
           id: folderId,
           gallery: gallery,
           caption: albumCaption,
-          alt: String(entry.alt || '').trim() || albumCaption || gallery.name + ' — Amritha School of Dance',
+          alt: String(entry.alt || '').trim() || albumCaption || gallery.name + ' — Amritha Arts and Development',
           link: link,
           row: row,
         },
@@ -160,7 +160,7 @@
         src: driveId ? '' : link,
         link: link,
         caption: caption,
-        alt: String(entry.alt || '').trim() || caption || gallery.name + ' — Amritha School of Dance',
+        alt: String(entry.alt || '').trim() || caption || gallery.name + ' — Amritha Arts and Development',
         position: entry.position || knownPositions[link] || '',
         row: row,
       },

@@ -1,4 +1,4 @@
-/* Amritha School of Dance — landing page behaviour.
+/* Amritha Arts and Development — landing page behaviour.
    Plain JavaScript: no frameworks, no build step, nothing to install. */
 ;(function () {
   'use strict'
@@ -459,7 +459,7 @@
     restartAnimation(classPanel)
 
     field('whatsapp').href = whatsappLink(
-      'Hello Amritha School of Dance, I would like to know more about the ' + info.title + ' ' + tab + ' classes.',
+      'Hello Amritha Arts and Development, I would like to know more about the ' + info.title + ' ' + tab + ' classes.',
     )
   }
 

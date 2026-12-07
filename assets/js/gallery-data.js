@@ -1,4 +1,4 @@
-/* Amritha School of Dance — gallery settings and photos.
+/* Amritha Arts and Development — gallery settings and photos.
    This file only holds data: the page layout lives in index.html / main.js.
    See README.md → "Gallery photos" for the step-by-step guide. */
 ;(function () {

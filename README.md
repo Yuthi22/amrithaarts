@@ -1,4 +1,4 @@
-# Amritha School of Dance — landing page
+# Amritha Arts and Development — landing page
 
 A plain HTML + CSS + JavaScript landing page. No Node.js, no build step, no backend.
 
