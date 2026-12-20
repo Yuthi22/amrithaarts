@@ -17,7 +17,8 @@ import {
   Users,
 } from 'lucide-react'
 
-import logo from '../assets/images/logo.webp'
+import logoFull from '../assets/images/logo-full.webp'
+import logoMark from '../assets/images/logo-mark.webp'
 import heroProcession from '../assets/images/hero-procession.webp'
 import principalPhoto from '../assets/images/principal.webp'
 import slgtRunnerUp from '../assets/images/slgt-runner-up.webp'
@@ -33,7 +34,8 @@ import galleryLearning from '../assets/images/gallery-learning.webp'
 import galleryClassroom from '../assets/images/gallery-classroom.webp'
 
 export const images = {
-  logo,
+  logoFull,
+  logoMark,
   heroProcession,
   principalPhoto,
   slgtRunnerUp,

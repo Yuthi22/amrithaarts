@@ -58,7 +58,7 @@ export function Header({ active, scrolled, menuOpen, onMenuChange, onConnectLms 
       <header className={`site-header${scrolled ? ' is-scrolled' : ''}`}>
         <div className="container site-header__inner">
           <a className="brand" href="#home" onClick={go('home')} aria-label="Amritha School of Dance — home">
-            <img src={images.logo} alt="" width={64} height={64} />
+            <img src={images.logoMark} alt="" width={64} height={64} />
             <span className="brand__text">
               <strong>AMRITHA</strong>
               <span>SCHOOL OF DANCE</span>
@@ -111,7 +111,7 @@ export function Header({ active, scrolled, menuOpen, onMenuChange, onConnectLms 
           aria-label="Site menu"
         >
           <div className="mobile-menu__top">
-            <img src={images.logo} alt="" width={56} height={56} />
+            <img src={images.logoMark} alt="" width={56} height={56} />
             <button
               type="button"
               className="mobile-menu__close"

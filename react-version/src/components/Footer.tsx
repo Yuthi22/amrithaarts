@@ -32,7 +32,7 @@ export function Footer() {
 
       <div className="container site-footer__grid">
         <div className="footer-brand">
-          <img src={images.logo} alt="Amritha School of Dance logo" width={150} height={150} loading="lazy" />
+          <img src={images.logoFull} alt="Amritha Arts and Development logo" width={558} height={996} loading="lazy" />
           <div>
             <h2 id="footer-title" className="footer-brand__name">
               Amritha

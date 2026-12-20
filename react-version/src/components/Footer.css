@@ -48,10 +48,8 @@
 
 .footer-brand img {
   flex: none;
-  width: clamp(110px, 10vw, 150px);
+  width: clamp(120px, 10vw, 144px);
   height: auto;
-  border-radius: 50%;
-  box-shadow: 0 0 0 4px rgba(241, 210, 124, 0.12);
 }
 
 .footer-brand__name {
