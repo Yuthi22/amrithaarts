@@ -12,3 +12,6 @@ amrithaarts/
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# Photo lists saved by gallery-folder.php
+gallery-cache/

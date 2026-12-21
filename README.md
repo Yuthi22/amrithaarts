@@ -83,8 +83,8 @@ the website shows the photos listed in `assets/js/gallery-data.js` (also used as
 
 Why a Google Sheet: GitHub Pages only serves files — it can't save anything sent to it, so an "admin page" on the
 site itself could never keep new photos. A Google Sheet is free, saves changes permanently, works on a phone or
-computer, and only people the owner invites can edit it. A website can't list the photos inside a Google Drive
-folder, so each photo is added with its own link.
+computer, and only people the owner invites can edit it. Each row holds either
+one photo's link or the link of a whole Google Drive folder.
 
 ### One-time setup (about 5 minutes)
 
@@ -123,8 +123,8 @@ folder, so each photo is added with its own link.
 - ✓ A link to **one photo**: `https://drive.google.com/file/d/FILE-ID/view?usp=sharing` (also `…/open?id=…`,
   `…/uc?id=…`). The photo must be shared as **Anyone with the link**.
 - ✓ A photo already in this website's folder, e.g. `assets/images/gallery-practice.jpg`, or a normal image address.
-- ✓ A link to a **whole folder** (`https://drive.google.com/drive/folders/FOLDER-ID`), once the Google Drive key is
-  set up (see [Whole folders](#whole-folders) below). Until then folder rows are skipped.
+- ✓ A link to a **whole folder** (`https://drive.google.com/drive/folders/FOLDER-ID`), once
+  `gallery-folder.php` is on the Hostinger site (see [Whole folders](#whole-folders) below).
 - ✗ Google Photos links, or photos whose sharing is **Restricted**. Google Photos rows are skipped; a photo that
   can't load shows "Photo unavailable".
 
@@ -135,9 +135,30 @@ One row can show **every photo in a Google Drive folder**: put the folder's link
 2026"). Photos are shown in file-name order. To add more later, just upload them into the same folder: no new row
 needed. Share the folder as **Anyone with the link — Viewer**; photos inside sub-folders are not included.
 
-A website can't look inside a Drive folder on its own, so this uses the **Google Drive API** with a free **API key**.
-The key only lets the website see files that are already shared publicly. One-time setup (about 5 minutes, signed in
-with the school's Google account):
+A visitor's browser isn't allowed to look inside a Drive folder, so `gallery-folder.php` on the Hostinger site does it:
+it reads the folder's public page and gives the gallery the list of photos. No Google key or account is needed.
+
+**Setup (once)**
+
+1. In Hostinger's File Manager, upload `gallery-folder.php` to `public_html`, next to `index.html`.
+2. In Google Drive, make one folder per gallery: `Wes Ceremony`, `Concert`, `Workshop`, `Events`, `Everyday`. Share each
+   (or the folder they are in) as **Anyone with the link — Viewer**, and add the people who manage photos as Editors.
+3. In the Google Sheet, add one row per gallery with that folder's link. Delete the old single-photo rows if those
+   photos are now in the folders, otherwise they appear twice.
+4. Open `gallery-check.html`: folder rows list each photo "from folder: …", or say exactly what to fix.
+
+**Testing on this PC** — run `php -S localhost:5180` in this folder (needs PHP, e.g. from XAMPP) and open
+http://localhost:5180. The site then uses the local `gallery-folder.php`, so nothing has to be on Hostinger.
+
+**Day to day** — add or delete photos in the Drive folder. The website follows after about 30 seconds and a refresh (`FRESH_SECONDS`
+in `gallery-folder.php`). To use another folder, change the link in the sheet.
+
+`gallery-folder.php` keeps its last lists in a `gallery-cache` folder that it creates itself; it can be deleted at any
+time. If Google can't be reached, the last list is used for up to 7 days. GitHub Pages can't run PHP, so that copy of the
+site gets its lists from amrithaarts.lk (`folderListUrl` in `assets/js/gallery-data.js`).
+
+**If it ever stops working** — the folder page isn't an official Google service and could change. The backup is the
+official Google Drive API with a free key, which replaces the PHP file as soon as `driveApiKey` is filled in:
 
 1. Open https://console.cloud.google.com/ and accept the terms if asked. No billing account is needed.
 2. Click the project picker at the top → **New project** → name it `Amritha website` → **Create**, then select it.
@@ -165,7 +186,8 @@ addresses and only for the Drive API.
 
 ## Putting it online
 
-The site is plain files — no server code or build step. It works on any static host.
+The site is plain files with no build step, and works on any static host. The one exception is `gallery-folder.php`
+(photos from Drive folders), which needs PHP and runs on Hostinger.
 
 **GitHub Pages** (https://yuthi22.github.io/amrithaarts/) publishes the `main` branch of
 https://github.com/Yuthi22/amrithaarts. To update it, commit the changed files and push to `main`
@@ -173,4 +195,4 @@ https://github.com/Yuthi22/amrithaarts. To update it, commit the changed files a
 (progress shows in the repository's **Actions** tab). Photos added through the Google Sheet don't need this.
 
 **amrithaarts.lk (Hostinger)** — upload the changed files to `public_html` in Hostinger's File Manager:
-`index.html`, `gallery-check.html` and the `assets/` folder.
+`index.html`, `gallery-check.html`, `gallery-folder.php` and the `assets/` folder.

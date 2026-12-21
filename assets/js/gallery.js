@@ -125,7 +125,7 @@
 
     if (!link) problem = 'No photo link.'
     else if (!gallery) problem = 'Unknown gallery “' + String(entry.gallery || '').trim() + '”. Use one of: ' + galleryNames + '.'
-    else if (folderId && !config.driveApiKey) problem = 'Folder links aren’t switched on yet: the website needs a Google Drive key (see README → Whole folders). Until then, add the photos one by one.'
+    else if (folderId && !config.driveApiKey && !config.folderListUrl) problem = 'Folder links aren’t switched on: set folderListUrl in gallery-data.js (see README → Whole folders).'
     else if (/^https?:\/\/(?:photos\.app\.goo\.gl|photos\.google\.com)/i.test(link)) problem = 'Google Photos links can’t be shown. Upload the photo to Google Drive and use its Drive link.'
 
     if (!problem && folderId) {
@@ -168,7 +168,7 @@
   }
 
   /* ==================================================================
-     Whole Google Drive folders (needs driveApiKey in gallery-data.js)
+     Whole Google Drive folders (folderListUrl or driveApiKey in gallery-data.js)
      ================================================================== */
 
   function driveError(status, body) {
@@ -182,6 +182,27 @@
 
   /** Every photo in a shared Drive folder, sorted by file name. */
   function listFolder(folderId) {
+    return config.driveApiKey ? listWithKey(folderId) : listWithPhp(folderId)
+  }
+
+  /** Ask gallery-folder.php, which reads the folder's public page (no key needed). */
+  function listWithPhp(folderId) {
+    return fetch(config.folderListUrl + '?id=' + encodeURIComponent(folderId)).then(function (response) {
+      return response
+        .json()
+        .catch(function () {
+          return {}
+        })
+        .then(function (body) {
+          if (body.error) throw new Error(body.error)
+          if (!response.ok || !body.files) throw new Error('The folder reader isn’t working. Check that gallery-folder.php is uploaded at ' + config.folderListUrl + '.')
+          return body.files
+        })
+    })
+  }
+
+  /** Ask the Google Drive API (needs driveApiKey). */
+  function listWithKey(folderId) {
     var files = []
     function page(token) {
       var url =
@@ -248,7 +269,7 @@
             })
           },
           function (error) {
-            return fail(error && error.message && error.message !== 'Failed to fetch' ? error.message : 'Google Drive could not be reached.')
+            return fail(error && error.message && error.message !== 'Failed to fetch' ? error.message : config.driveApiKey ? 'Google Drive could not be reached.' : 'The folder reader could not be reached. Check that gallery-folder.php is uploaded at ' + config.folderListUrl + '.')
           },
         )
       }),

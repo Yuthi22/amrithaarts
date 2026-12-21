@@ -4,18 +4,27 @@
 ;(function () {
   'use strict'
 
+  // On this PC (localhost) the site uses its own copy of gallery-folder.php
+  var isLocal = /^(localhost|127\.0\.0\.1)$/.test(window.location.hostname)
+
   window.AMRITHA_GALLERY = {
     /**
      * Link to the Google Sheet that lists the gallery photos (the normal link from the
      * sheet's Share button). While empty, the site shows the `photos` listed below.
      * The sheet must be shared as "Anyone with the link — Viewer".
      */
-    sheetUrl: 'https://docs.google.com/spreadsheets/d/19C3IbIKetdCN6PaykYSMHix0UsuwDC4WuKX5Uoh7CB0/edit?usp=sharing',
+    sheetUrl: 'https://docs.google.com/spreadsheets/d/12h-yLR-8FnlFXMxYKkjxzAfnoyVGUTgJJxLtObpROwk/edit?usp=sharing',
 
     /**
-     * Google API key for the Google Drive API (README → "Whole folders"). With it, a row can
-     * hold a link to a shared Drive folder and every photo in that folder is shown.
-     * While empty, folder links are skipped and photos must be added one by one.
+     * Address of gallery-folder.php on the Hostinger site (README → "Whole folders"). It lets a
+     * row hold a link to a shared Drive folder, and every photo in that folder is shown.
+     * The full address is used so the GitHub Pages copy, which can't run PHP, works too.
+     */
+    folderListUrl: isLocal ? 'gallery-folder.php' : 'https://amrithaarts.lk/gallery-folder.php',
+
+    /**
+     * Optional backup for folderListUrl: a Google Drive API key. When filled in, folders are
+     * read with the key instead of gallery-folder.php. Normally left empty.
      */
     driveApiKey: '',
 
